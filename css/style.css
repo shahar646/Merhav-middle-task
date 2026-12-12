@@ -1,0 +1,2936 @@
+/* ==========================================================================
+   LAYER 1 - Design tokens - version 2 (docs/design-tokens-merhav.md)
+   The only place in this file with fixed values (Rule 1).
+   ========================================================================== */
+:root {
+  /* Kit colors - Neutral */
+  --color-white: #FFFFFF;
+  --color-broken-white: #E0DFDF;
+  --color-black: #000000;
+
+  /* Kit colors - Call to Action */
+  --color-blue-sea: #0163FD;
+  --color-blue-sky: #CCE0FF;
+  --color-dark-yellow: #FDB61E;
+
+  /* Kit colors - Secondary */
+  --color-yellow-sun: #FFCF3C;
+  --color-sage-green: #81A26B;
+  --color-red-lips: #E83E2D;
+  --color-ice-blue: #80CAE3;
+
+  /* Role colors - use these in components */
+  --color-primary: var(--color-blue-sea);
+  /* buttons, links, nav */
+  --color-highlight-bg: var(--color-blue-sky);
+  /* highlighted areas */
+  --color-accent: var(--color-dark-yellow);
+  /* emphasis (bg/border only) */
+  --color-correct: var(--color-sage-green);
+  /* correct feedback (bg/border only) */
+  --color-wrong: var(--color-red-lips);
+  /* wrong + partial feedback (bg/border only) */
+  --color-bg: var(--color-white);
+  /* page background */
+  --color-border: var(--color-broken-white);
+  /* dividers, subtle backgrounds */
+  --color-placeholder: var(--color-broken-white);
+  /* missing graphics */
+  --color-text: var(--color-black);
+  /* all text */
+  --color-text-on-primary: var(--color-white);
+  /* text/icons on primary bg */
+  --color-input-border: var(--color-black);
+  /* form fields, 3:1 non-text contrast */
+  --color-surface-tint: #F3F7FE;
+  /* light background of alternating sections (not a kit color) */
+  --color-primary-shade: #0047B8;
+  /* bottom edge of the 1·2·3 "key" buttons in section 3 (not a kit color) */
+
+  /* Role colors - decorative shapes only (never text, never state) */
+  --color-shape-1: var(--color-yellow-sun);
+  --color-shape-2: var(--color-ice-blue);
+  --color-shape-3: var(--color-sage-green);
+  /* hero + end screen only */
+  --color-shape-4: var(--color-red-lips);
+  /* hero + end screen only */
+  --color-shape-strong: var(--color-blue-sea);
+  /* doodles, dots */
+
+  /* Fonts */
+  --font-heading: "Rubik", sans-serif;
+  --font-body: "Assistant", sans-serif;
+
+  /* Font sizes - mobile first */
+  --fs-h1: 2.5rem;
+  /* 40px */
+  --fs-h2: 1.75rem;
+  /* 28px */
+  --fs-h3: 1.25rem;
+  /* 20px */
+  --fs-body: 1rem;
+  /* 16px */
+  --fs-small: 0.875rem;
+  /* 14px */
+  --fs-xs: 0.75rem;
+  /* 12px - micro labels, flowchart detour labels on mobile */
+
+  /* Font weights */
+  --fw-regular: 400;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+
+  /* Radius */
+  --radius-sm: 0.5rem;
+  /* 8px - inputs, choice tiles, small stat cards */
+  --radius-md: 0.8125rem;
+  /* 13px - cards, icon tiles */
+  --radius-lg: 1.25rem;
+  /* 20px - images, placeholders, panels */
+  --radius-pill: 50rem;
+  /* buttons, arches, D-shapes */
+  --radius-round: 50%;
+  /* circles, round icon buttons */
+
+  /* Shadows (softer than the kit's 0 4px 4px rgba(0,0,0,.25)) */
+  --shadow-card: 0 4px 12px rgba(0, 0, 0, 0.12);
+  --shadow-raised: 0 8px 24px rgba(0, 0, 0, 0.15);
+  /* one standout element */
+  /* Clickable cue (.merhav-clickable, consultation 3a): ring + card shadow on the examples' reveal buttons
+     (the 1·2·3 buttons have the "key" look since V3). The ring turns primary on hover, so it joins the shared hover outline. */
+  --clickable-ring-width: 0.25rem;
+  /* 4px */
+  --shadow-clickable: 0 0 0 var(--clickable-ring-width) var(--color-highlight-bg), var(--shadow-card);
+  --shadow-clickable-hover: 0 0 0 var(--clickable-ring-width) var(--color-primary), var(--shadow-card);
+  /* "Key" look of the 1·2·3 buttons (section 3, V3, Rule 30): a dark blue bottom edge and a soft shadow;
+     the part that is open now looks pressed (inner shadow) */
+  --shadow-key: 0 4px 0 var(--color-primary-shade), 0 8px 16px rgba(0, 0, 0, 0.18);
+  --shadow-key-pressed: inset 0 3px 6px rgba(0, 0, 0, 0.3);
+
+  /* Lines and outlines */
+  --border-width: 1px;
+  --accent-line-width: 4px;
+  /* card corner lines */
+  --accent-line-length: 35%;
+  /* of card width/height */
+  --outline-width: 2px;
+  /* hover + focus */
+  --feedback-border-width: 0.25rem;
+  /* 4px - frame of every feedback alert (.feedback-alert): questions, practice, examples */
+  --choice-missed-border-width: 0.1875rem;
+  /* 3px inset + the 1px border = 4px, like --feedback-border-width: frame of a correct option that was not chosen */
+  --outline-offset: 2px;
+  --outline-color: var(--color-primary);
+
+  /* Spacing - mobile first */
+  --space-section-y: 3rem;
+  /* 48px top/bottom of a section */
+  --space-card-padding: 1.5rem;
+  /* inside cards */
+  --feedback-alert-lg-padding: 2.5rem;
+  /* 40px - inside the enlarged feedback alert after purchasing approves (.feedback-alert-lg, section 5) */
+
+  /* Components */
+  --btn-min-height: 2.75rem;
+  /* 44px touch target */
+  --icon-tile-size: 2.75rem;
+  /* 44px */
+  --notice-icon-size: 1.25rem;
+  /* 20px - prominent notice icon beside "אם חסר פרט" */
+  --notice-icon-stroke: 2.5;
+  /* stroke width for prominent notice icon */
+  --icon-gap-tight: 0.25rem;
+  /* 4px - tight gap between inline icon and label */
+
+  /* Track selection tiles */
+  --track-tile-height: 9.375rem;
+  /* 150px */
+  --track-tile-font-size: 1.5rem;
+  /* 24px */
+  --track-tile-desc-font-size: var(--fs-small);
+  /* 14px - track description inside the selected tile */
+  --track-tile-selected-basis: 66.667%;
+  /* 2:1 on mobile - flex-basis of the selected tile */
+  --track-tile-other-basis: 33.333%;
+  /* flex-basis of the other tile once a track is selected */
+
+  /* Hero buttons ("המשך"; "מתחילים" below 992px) */
+  --hero-btn-min-height: 3.25rem;
+  /* 52px */
+
+  /* Decorative shapes */
+  --shape-dot-sm: 0.5rem;
+  /* 8px */
+  --shape-dot-md: 1rem;
+  /* 16px */
+  --shape-stroke: 3px;
+  /* doodles, heading underline */
+
+  /* Layout (values already in the code) */
+  --navbar-height: 4.25rem;
+  /* 68px - fixed navbar, page offset */
+  --logo-icon-size: 2.5rem;
+  /* 40px - logo icon (images/logo-mark.svg), navbar + footer */
+  --logo-gap: 0.5rem;
+  /* 8px - between the logo icon and the word "מרחב" */
+  --logo-tile-padding: 0.25rem;
+  /* 4px - white tile around the logo icon in the footer */
+  --logo-tile-size: calc(var(--logo-icon-size) + 2 * var(--logo-tile-padding));
+  /* footer icon + its tile */
+  --progress-bar-width: 0.5rem;
+  /* 8px - vertical progress bar (section 3) */
+  --practice-meter-track-width: 3.75rem;
+  /* 60px - width reserved for vertical practice progress meter and counter text */
+  --placeholder-min-height: 12rem;
+  /* placeholders on mobile */
+  --opacity-locked: 0.5;
+  /* unavailable menu/footer link ("עכשיו תורכם") */
+  --opacity-inactive: 0.5;
+  /* fields of the form parts that are not open now (section 3); still available, so not "locked" */
+
+  /* Motion (cancelled under prefers-reduced-motion) */
+  --transition-duration: 0.4s;
+  /* progress bar fill (section 3) */
+  --confetti-duration: 3s;
+  /* section 6 confetti: how long one piece falls */
+  --confetti-max-delay: 1s;
+  /* section 6 confetti: the latest start of a piece (main.js sets a random fraction of it) */
+  --confetti-spin: 720deg;
+  /* section 6 confetti: rotation of a piece while it falls */
+  --confetti-piece-width: 0.5rem;
+  /* 8px - one confetti piece */
+  --confetti-piece-height: 0.75rem;
+  /* 12px - one confetti piece */
+
+  /* Component sizes - values that used to be written inside the rules */
+  /* Section 1 - flowchart diagram */
+  --chain-diagram-max-width: 32rem;
+  /* 512px - max width of flowchart diagram */
+  --chain-line-width: 0.125rem;
+  /* 2px - spine, connectors and return line */
+  --chain-arrow-size: 0.3125rem;
+  /* 5px - half width of arrowheads on mobile */
+  --chain-arrow-length: 0.375rem;
+  /* 6px - length of arrowheads on mobile */
+  --chain-pill-icon-size: 1.5rem;
+  /* 24px - icon tile size in pills on mobile */
+  --chain-pill-icon-tile-svg-size: 1rem;
+  /* 16px - SVG icon inside pill tile on mobile */
+  --chain-pill-font-size: var(--fs-small);
+  /* 14px - text size in pills on mobile */
+  --chain-pill-padding-y: 0.25rem;
+  /* 4px - vertical padding inside pill */
+  --chain-pill-padding-x: 0.5rem;
+  /* 8px - end padding inside pill on mobile */
+  --chain-pill-gap: 0.25rem;
+  /* 4px - gap between icon tile and text on mobile */
+  --chain-detour-min-height: 5.75rem;
+  /* 92px - vertical space for manager detour */
+  --chain-detour-arrow-length: 2.125rem;
+  /* 34px - length of horizontal connector arrows between spine and manager on mobile */
+  --chain-detour-arrows-gap: 2.5rem;
+  /* 40px - distance between the two detour arrows (vertical on mobile, horizontal on desktop) */
+  --chain-detour-label-font-size: var(--fs-xs);
+  /* 12px - detour label text size on mobile */
+  --chain-detour-spine-overlap: 0.25rem;
+  /* 4px - the mobile spine starts this much above the detour stage, to meet the requester pill */
+  --chain-spine-position: 50%;
+  /* inline position of the mobile spine; the manager branch starts there */
+  --chain-connector-length: 1.25rem;
+  /* 20px - vertical connector between the coordinator and the badge on mobile */
+  --chain-label-gap: 0.1875rem;
+  /* 3px - between an arrow label and its line */
+  --chain-badge-padding-y: 0.375rem;
+  /* 6px - vertical padding of check badge */
+  --chain-badge-padding-x: 1rem;
+  /* 16px - horizontal padding of check badge */
+  --chain-fork-track-height: 2.25rem;
+  /* 36px - vertical height of decision fork */
+  --chain-fork-stem-length: 0.75rem;
+  /* 12px - stem from the badge down to the fork bar on mobile (the drops take the rest of the track) */
+  --chain-fork-arm-inset: 25%;
+  /* fork drops on mobile: a quarter in from each side, over the centers of the two cards */
+  --chain-cards-gap: 0.75rem;
+  /* 12px - gap between outcome cards; from 992px also between the icon and the text in a card */
+  --chain-card-stripe-height: 0.25rem;
+  /* 4px - colored top stripe on outcome cards */
+  --chain-card-padding: 0.75rem;
+  /* 12px - padding inside outcome cards on mobile */
+  --chain-card-desc-line-height: 1.35;
+  /* outcome card description */
+  --chain-return-lane: 1.5rem;
+  /* 24px - desktop: lane on the left of the outcome cards for the dashed return path */
+  --chain-return-top: 5.25rem;
+  /* 84px - desktop: top row of the diagram, the dashed return line above the cards */
+  --chain-flow-shadow-space: 1rem;
+  /* 16px - desktop: room for the pills' shadow inside the scrolling diagram (overflow-x: auto) */
+  --chain-main-gap: 4rem;
+  /* 64px - desktop: connector between the coordinator and the badge on the main line */
+  --chain-fork-arm-length: 2.25rem;
+  /* 36px - desktop: stem from the badge to the fork line, and each arm to a card */
+  --chain-card-max-width: 21rem;
+  /* 336px - desktop: outcome card; narrower between 992 and 1199px */
+
+  /* Section 1 - layout */
+  --why-padding-top: 1.5rem;
+  /* 24px - top padding of "למה לי?", smaller than the other sections (canvas) */
+  --why-highlight-max-width: 43rem;
+  /* 688px - highlighted surface from 992px (full width below) */
+
+  /* Footer */
+  --footer-padding-top: 3.5rem;
+  /* 56px - top padding of footer */
+  --footer-padding-bottom: 1.5rem;
+  /* 24px - bottom padding of footer */
+  --footer-logo-font-size: 1.75rem;
+  /* 28px - footer logo text size */
+  --footer-nav-gap-mobile: 0.5rem 1rem;
+  /* spacing between links on mobile */
+  --footer-nav-item-padding: 1rem;
+  /* 16px - padding and margin around divider on desktop */
+  --footer-text-max-width: 52rem;
+  /* 832px - max width of continuous footer text */
+  --footer-text-margin-bottom: 2rem;
+  /* 32px - space between running text and divider */
+
+  /* Section 3 - hotspot buttons (1·2·3), progress bar and layout (V3) */
+  --hotspot-size: 3rem;
+  /* 48px - round 1·2·3 "key" buttons; stay round with the ✓ */
+  --hotspot-legend-gap: 0.5rem;
+  /* 8px - between the 1·2·3 button and the part's legend */
+  --progress-bar-height: 16rem;
+  /* 256px - height of the vertical progress bar */
+  --form-meter-width: 3.75rem;
+  /* 60px - progress meter column */
+  --form-meter-gap: 0.75rem;
+  /* 12px - between the meter column and the card */
+  --form-layout-gap: 0.75rem;
+  /* 12px - between the rows on mobile; 24px from 992px (between the two halves and the rows) */
+  --form-doc-column-width: calc(50% - var(--form-layout-gap) / 2);
+  /* from 992px: the form's grid column, exactly half of the layout (the other half: meter + gap + card) */
+  --form-card-padding-y: 0.75rem;
+  /* 12px on mobile, 18px from 992px - top/bottom padding of the explanation card (sides: --space-card-padding) */
+  --form-example-padding: 0.5rem 0.75rem;
+  /* 8px 12px on mobile - "דוגמה:" in the card; from 992px --highlight-sm-padding */
+  --form-tab-min-height: var(--hotspot-size);
+  /* 48px - a button in the mobile row of parts (--btn-min-height is 44px) */
+  --form-tab-padding: 0.375rem 0.25rem;
+  /* 6px 4px - inside a button in the mobile row (number above the name) */
+  --form-tab-line-height: 1.25;
+  /* number and name in a button of the mobile row */
+  --form-tab-opened-border-width: 0.125rem;
+  /* 2px - frame of a button in the mobile row whose part was opened */
+  --form-card-title-size: 1.125rem;
+  /* 18px - h3 of a part in the explanation card */
+  --form-step-num-size: 1.5rem;
+  /* 24px - number circle in the list of parts (opening state of the card) */
+  /* The form of section 3: smaller spacing at every width (the fields keep Bootstrap's size and padding) */
+  --form-padding-top: 1.5rem;
+  /* 24px - top padding of section 3 (like --why-padding-top) */
+  --form-structure-header-padding-y: 0.5rem;
+  /* 8px - top/bottom padding of the header strip in section 3 only (the strip is shared with sections 4-5) */
+  --form-doc-body-padding: 0.75rem;
+  /* 12px - padding around the parts */
+  --form-doc-parts-gap: 0.5rem;
+  /* 8px - between the parts (from 992px; on mobile one part is shown) */
+  --form-part-padding-y: 0.5rem;
+  /* 8px - top/bottom padding of a part; also the top of the 1·2·3 button */
+  --form-part-padding-x: 0.75rem;
+  /* 12px - side padding of a part; also the start of the 1·2·3 button */
+  --form-fields-gutter-y: 0.5rem;
+  /* 8px - between rows of fields (--bs-gutter-y) */
+  --form-fields-gutter-x: 0.75rem;
+  /* 12px - between fields in a row (--bs-gutter-x) */
+  --form-label-gap: 0.25rem;
+  /* 4px - under a field label (Bootstrap's .form-label) */
+
+  /* Line icons (SVG sprite in index.html) */
+  --icon-stroke-width: 2;
+  /* stroke width in SVG viewBox units (icons are 24x24) */
+  --icon-tile-icon-size: 1.5rem;
+  /* 24px - icon inside an icon tile (Rule 24) */
+
+  /* Navbar - current section indicator */
+  --nav-indicator-height: 0.1875rem;
+  /* 3px - underline of the current section link (ScrollSpy .active) */
+
+  /* Buttons with an icon */
+  --btn-icon-size: 1rem;
+  /* 16px - inline SVG icon inside a button (e.g. arrow in "מתחילים") */
+  --btn-icon-gap: 0.5rem;
+  /* 8px - between a button's text and its icon */
+
+  /* Illustrations (merhav-art-wrap): max width per use, set on the section as --art-max-width */
+  --hero-art-max-width: 17.5rem;
+  /* 280px - hero illustration on mobile, so it does not fill the screen */
+  --hero-art-max-width-after: 19rem;
+  /* 304px - hero illustration on mobile after "המשך", so the hero does not shrink */
+  --practice-art-max-height: 10rem;
+  /* 160px - max height of practice intro illustration on mobile */
+  --practice-art-max-width: 13.5rem;
+  /* 216px - practice intro illustration width on mobile */
+
+  /* Form document (merhav-form-doc): primary header strip above the form parts */
+  --form-doc-header-padding-y: 0.75rem;
+  /* 12px - top/bottom padding of the header strip */
+  --form-doc-icon-size: 1.25rem;
+  /* 20px - document icon in the header strip */
+
+  /* Small highlighted surface inside a card (e.g. "דוגמה:" in section 3) */
+  --highlight-sm-padding: 1rem;
+  /* 16px */
+
+  /* Choice tiles (Rule 27): one radio/checkbox option per tile */
+  --choice-padding-y: 0.75rem;
+  /* 12px */
+  --choice-padding-x: 1rem;
+  /* 16px */
+  --choice-gap: 0.75rem;
+  /* 12px - between the radio/checkbox and its label */
+
+  /* "הסדר הנכון" diagram (section 4, question 2 of the new track) */
+  --order-step-gap: 1.5rem;
+  /* 24px - between step cards; the down arrow runs in this space */
+  --order-position-size: 1.75rem;
+  /* 28px - fixed positions in the ordering question and its answer diagram */
+  --color-order-frame: #779562;
+  /* approved dark green frame of the correct-order diagram */
+  --order-frame-width: 0.1875rem;
+  /* 3px - outer frame of the correct-order diagram */
+  --order-drag-rotate: -1deg;
+  /* slight tilt while a card is lifted */
+  --cursor-order-ready: grab;
+  --cursor-order-active: grabbing;
+  --cursor-order-locked: default;
+  /* ordering cursors, including capture outside the handle */
+  --check-order-grid-columns: minmax(0, 1fr);
+  --check-order-grid-rows: auto auto auto auto auto;
+  --check-order-grid-areas: "heading" "meter" "question" "diagram" "next";
+  /* mobile: one column, horizontal meter between heading and question */
+  --check-q1-grid-areas: "heading form" "question form";
+  --check-q1-grid-rows: auto minmax(0, 1fr);
+  --check-q1-wrapper-display: contents;
+  /* desktop question 1: form starts beside the heading; wrappers keep their DOM order */
+
+  /* Veteran track - examples (text column 5/12, form 7/12 from 992px) */
+  --example-form-offset: 0;
+  /* the form column starts right after the text on mobile; lower on desktop (media query below) */
+  --example-mark-size: 1.5rem;
+  /* 24px - the ✗ circle next to a wrong value */
+  --example-surface-bleed: 1rem;
+  /* 16px - examples: side padding of the rule surface, and how far it reaches out (all widths) */
+  --example-grid-columns: minmax(0, 1fr);
+  /* one column on mobile; 5/12 text + 7/12 form on desktop (minmax 0: no horizontal overflow) */
+  --example-grid-areas: "text" "form" "next";
+  /* DOM order on mobile: text, form, yellow button; on desktop the button goes under the text */
+  --example-grid-rows: none;
+  /* rows sized by their content on mobile; on desktop the second row takes the extra height of the form */
+  --example-grid-gap: 1.5rem;
+  /* 24px - between the areas, as Bootstrap's g-4 */
+  --examples-art-max-width: 26rem;
+  /* 416px - the examples intro illustration (desktop only) */
+
+  /* Section 6 - finish stamp (images/finish-stamp.svg) */
+  --finish-stamp-size: 10rem;
+  /* 160px on mobile; grows on desktop (media query below) */
+
+  /* Bootstrap overrides */
+  --bs-border-radius: var(--radius-sm);
+  --bs-border-radius-lg: var(--radius-lg);
+  --bs-border-radius-pill: var(--radius-pill);
+  --bs-box-shadow: var(--shadow-card);
+}
+
+/* Larger screens: bigger headings and spacing */
+@media only screen and (min-width: 992px) {
+  :root {
+    --check-order-grid-columns: minmax(0, 8fr) minmax(0, 4fr);
+    --check-order-grid-rows: auto auto auto;
+    --check-order-grid-areas: "heading ." "question diagram" "next .";
+    /* desktop: the shared external track holds the meter; content keeps the approved 8/4 ratio */
+    --fs-h1: 4.25rem;
+    /* 68px */
+    --fs-h2: 2rem;
+    /* 32px */
+    --track-tile-height: 7.5rem;
+    /* 120px - intentionally smaller than mobile */
+    --track-tile-font-size: 1.75rem;
+    /* 28px - intentionally larger than mobile */
+    --track-tile-desc-font-size: var(--fs-body);
+    /* 16px */
+    --track-tile-selected-basis: 75%;
+    /* 3:1 on desktop */
+    --track-tile-other-basis: 25%;
+
+    --space-section-y: 6rem;
+    /* 96px */
+    --why-padding-top: 1.75rem;
+    /* 28px */
+
+    --hero-art-max-width: 100%;
+    /* hero illustration fills its column */
+    --hero-art-max-width-after: 100%;
+    /* no change after "המשך" on desktop */
+    --practice-art-max-height: 12.5rem;
+    /* 200px - max height of practice intro illustration on desktop */
+    --practice-art-max-width: 16.75rem;
+    /* 268px - practice intro illustration width on desktop */
+    --practice-meter-track-width: 4.5rem;
+    /* 72px - practice progress meter track width on desktop */
+    --chain-card-padding: 1.25rem;
+    /* 20px - padding inside outcome cards on desktop */
+    --chain-arrow-size: 0.375rem;
+    /* 6px - half width of arrowheads on desktop */
+    --chain-arrow-length: 0.5rem;
+    /* 8px - length of arrowheads on desktop */
+    --chain-pill-icon-size: 2.5rem;
+    /* 40px - icon tile in pills on desktop */
+    --chain-pill-icon-tile-svg-size: 1.5rem;
+    /* 24px - SVG icon inside pill tile on desktop */
+    --chain-pill-font-size: var(--fs-body);
+    /* 16px - text size in pills on desktop */
+    --chain-pill-padding-x: 1rem;
+    /* 16px - end padding inside pill on desktop */
+    --chain-pill-gap: 0.5rem;
+    /* 8px - gap between icon tile and text on desktop */
+    --chain-detour-arrow-length: 3.5rem;
+    /* 56px - the detour arrows are vertical on desktop */
+    --chain-detour-arrows-gap: 4rem;
+    /* 64px - horizontal distance between the two detour arrows on desktop */
+    --chain-detour-label-font-size: var(--fs-small);
+    /* 14px - detour label text size on desktop */
+    --chain-diagram-max-width: none;
+    /* the diagram spans the column (V2; horizontal from milestone C) */
+    --finish-stamp-size: 16rem;
+    /* 256px - finish stamp on desktop */
+    --form-layout-gap: 1.5rem;
+    /* 24px - section 3: between the two halves and between the rows */
+    --form-card-padding-y: 1.125rem;
+    /* 18px - section 3 card */
+    --form-example-padding: var(--highlight-sm-padding);
+    /* "דוגמה:" in the section 3 card, as in the other cards */
+    --example-form-offset: 2.25rem;
+    /* 36px - examples: the form starts about level with the example's title */
+    --example-grid-columns: minmax(0, 5fr) minmax(0, 7fr);
+    /* examples: text column (right in RTL) and form column (left) */
+    --example-grid-areas: "text form" "next form";
+    /* examples: the yellow button under the text; the form spans both rows */
+    --example-grid-rows: auto 1fr;
+    /* examples: the text row stays its own height, so the button sits right under the text */
+  }
+}
+
+/* ==========================================================================
+   LAYER 2 - Bootstrap connected to the tokens (Rule 3)
+   Bootstrap is changed through its own --bs-* variables where it has them.
+   Direct properties only where Bootstrap writes the value inside the rule.
+   ========================================================================== */
+
+/* Body text: font, size, weight and color (all text in --color-text) */
+:root {
+  --bs-body-font-family: var(--font-body);
+  --bs-body-font-size: var(--fs-body);
+  --bs-body-font-weight: var(--fw-semibold);
+  --bs-body-color: var(--color-text);
+
+  /* Validation states (section 5): frame in the feedback color, message text always black (Rule 5) */
+  --bs-form-valid-border-color: var(--color-correct);
+  --bs-form-invalid-border-color: var(--color-wrong);
+  --bs-form-valid-color: var(--color-text);
+  --bs-form-invalid-color: var(--color-text);
+}
+
+/* Typography mapping (design-tokens-merhav.md). Paragraphs inherit the body settings above. */
+h1,
+.h1 {
+  font-family: var(--font-heading);
+  font-size: var(--fs-h1);
+  font-weight: var(--fw-bold);
+}
+
+h2,
+.h2 {
+  font-family: var(--font-heading);
+  font-size: var(--fs-h2);
+  font-weight: var(--fw-semibold);
+}
+
+h3,
+.h3 {
+  font-family: var(--font-heading);
+  font-size: var(--fs-h3);
+  font-weight: var(--fw-bold);
+}
+
+/* Small text: labels, notes, footer */
+small,
+.small {
+  font-family: var(--font-body);
+  font-size: var(--fs-small);
+  font-weight: var(--fw-regular);
+}
+
+/* Ensure the standard HTML5 hidden attribute always hides elements regardless of display settings */
+[hidden] {
+  display: none !important;
+}
+
+/* --- Fixed navbar ------------------------------------------------------- */
+
+/* Navbar background set to surface tint for visual cohesion, height, link colors, no focus glow.
+   Rule 9 in the menu: hover = text in --color-primary, current section = blue text + underline, focus = outline. */
+.navbar {
+  --bs-navbar-bg: var(--color-surface-tint);
+  background-color: var(--color-surface-tint);
+  --bs-navbar-color: var(--color-text);
+  --bs-navbar-hover-color: var(--color-primary);
+  --bs-navbar-active-color: var(--color-primary);
+  --bs-navbar-brand-color: var(--color-primary);
+  --bs-navbar-brand-hover-color: var(--color-primary);
+  --bs-navbar-toggler-focus-width: 0;
+  min-height: var(--navbar-height);
+}
+
+/* Current section link (ScrollSpy adds .active, main.js): blue text via --bs-navbar-active-color + underline.
+   The line sits inside the link's bottom padding, so it does not move the text or change the navbar height.
+   Drawn only when the menu is a row: in the open mobile menu (.show / .collapsing) the blue text is enough. */
+.navbar-nav .nav-link {
+  position: relative;
+}
+
+.navbar-collapse:not(.show, .collapsing) .nav-link.active::after {
+  content: "";
+  position: absolute;
+  inset-inline: var(--bs-navbar-nav-link-padding-x);
+  bottom: 0;
+  height: var(--nav-indicator-height);
+  background-color: var(--color-primary);
+  border-radius: var(--radius-pill);
+}
+
+/* Keep page content and anchor targets out from under the fixed navbar */
+html {
+  scroll-padding-top: var(--navbar-height);
+}
+
+body {
+  padding-top: var(--navbar-height);
+}
+
+/* Skip link target: receives focus programmatically, so no outline around the whole page */
+main:focus {
+  outline: none;
+}
+
+/* Sticky elements stop below the fixed navbar instead of under it */
+.below-navbar {
+  top: var(--navbar-height);
+}
+
+/* --- Links and buttons -------------------------------------------------- */
+
+/* Links: primary color, no hover color (Rule 9) */
+a {
+  color: var(--color-primary);
+}
+
+/* All buttons: pill shape, body font, touch-target height, label centered (Rule 25) */
+.btn {
+  --bs-btn-font-family: var(--font-body);
+  --bs-btn-font-size: var(--fs-body);
+  --bs-btn-font-weight: var(--fw-semibold);
+  --bs-btn-border-radius: var(--radius-pill);
+  --bs-btn-focus-box-shadow: none;
+  min-height: var(--btn-min-height);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--btn-icon-gap);
+}
+
+/* Primary button: same color in every state, so hover does not darken it (Rules 2, 9) */
+.btn-primary {
+  --bs-btn-color: var(--color-text-on-primary);
+  --bs-btn-bg: var(--color-primary);
+  --bs-btn-border-color: var(--color-primary);
+  --bs-btn-hover-color: var(--color-text-on-primary);
+  --bs-btn-hover-bg: var(--color-primary);
+  --bs-btn-hover-border-color: var(--color-primary);
+  --bs-btn-active-color: var(--color-text-on-primary);
+  --bs-btn-active-bg: var(--color-primary);
+  --bs-btn-active-border-color: var(--color-primary);
+  --bs-btn-disabled-color: var(--color-text-on-primary);
+  --bs-btn-disabled-bg: var(--color-primary);
+  --bs-btn-disabled-border-color: var(--color-primary);
+}
+
+/* Secondary button: accent background, black text, same color in every state (Rules 5, 9, 25) */
+.btn-secondary {
+  --bs-btn-color: var(--color-text);
+  --bs-btn-bg: var(--color-accent);
+  --bs-btn-border-color: var(--color-accent);
+  --bs-btn-hover-color: var(--color-text);
+  --bs-btn-hover-bg: var(--color-accent);
+  --bs-btn-hover-border-color: var(--color-accent);
+  --bs-btn-active-color: var(--color-text);
+  --bs-btn-active-bg: var(--color-accent);
+  --bs-btn-active-border-color: var(--color-accent);
+  --bs-btn-disabled-color: var(--color-text);
+  --bs-btn-disabled-bg: var(--color-accent);
+  --bs-btn-disabled-border-color: var(--color-accent);
+}
+
+/* Track selection tiles: equal-width choices with a filled selected state.
+   min-height, not height: larger text or text spacing (WCAG 1.4.4, 1.4.12) grows the tiles instead of clipping
+   the description; both tiles still share the row height (flex items stretch). */
+.merhav-track-tile {
+  --bs-btn-font-family: var(--font-heading);
+  --bs-btn-font-size: var(--track-tile-font-size);
+  --bs-btn-font-weight: var(--fw-bold);
+  --bs-btn-border-radius: var(--radius-sm);
+  --bs-btn-border-width: var(--border-width);
+  --bs-btn-color: var(--color-text);
+  --bs-btn-bg: var(--color-highlight-bg);
+  --bs-btn-border-color: var(--color-primary);
+  --bs-btn-hover-color: var(--color-text);
+  --bs-btn-hover-bg: var(--color-highlight-bg);
+  --bs-btn-hover-border-color: var(--color-primary);
+  --bs-btn-active-color: var(--color-text);
+  --bs-btn-active-bg: var(--color-highlight-bg);
+  --bs-btn-active-border-color: var(--color-primary);
+  --bs-btn-focus-box-shadow: var(--shadow-card);
+  flex: 1 1 0;
+  min-height: var(--track-tile-height);
+  box-shadow: var(--shadow-card);
+}
+
+/* Width ratio once a track is selected: 2:1 on mobile, 3:1 from 992px (the basis tokens change in :root).
+   flex-basis in %, not flex-grow: flex-grow shares only the space left after the padding, and the equal padding
+   evened out the widths. The bases add up to 100%; the gap is taken by shrinking in proportion to the basis, so
+   the ratio stays exact. If a name does not fit the narrow tile, min-width: auto widens it instead of clipping. */
+.merhav-track-tiles:has(.active) > .merhav-track-tile {
+  flex: 0 1 var(--track-tile-other-basis);
+}
+
+.merhav-track-tiles:has(.active) > .merhav-track-tile.active {
+  flex-basis: var(--track-tile-selected-basis);
+}
+
+/* Selected tile: the name and description are a column (flex-column in the HTML), centered vertically and
+   aligned to the start (right) side. The unselected tile keeps its name centered. */
+.merhav-track-tile.active {
+  align-items: flex-start;
+  text-align: start;
+  --bs-btn-color: var(--color-text-on-primary);
+  --bs-btn-bg: var(--color-primary);
+  --bs-btn-border-color: var(--color-primary);
+  --bs-btn-hover-color: var(--color-text-on-primary);
+  --bs-btn-hover-bg: var(--color-primary);
+  --bs-btn-hover-border-color: var(--color-primary);
+  --bs-btn-active-color: var(--color-text-on-primary);
+  --bs-btn-active-bg: var(--color-primary);
+  --bs-btn-active-border-color: var(--color-primary);
+  --bs-btn-focus-box-shadow: var(--shadow-raised);
+  box-shadow: var(--shadow-raised);
+}
+
+/* From 992px the selected tile is a row (flex-lg-row): the content starts at the right, centered vertically */
+@media only screen and (min-width: 992px) {
+  .merhav-track-tile.active {
+    justify-content: flex-start;
+    align-items: center;
+  }
+}
+
+/* Track name: never wraps when the description sits beside it (desktop row) */
+.merhav-track-tile-name {
+  flex-shrink: 0;
+}
+
+/* Track description inside the selected tile: body font, smaller than the name. No display here, so hidden works */
+.merhav-track-tile-desc {
+  font-family: var(--font-body);
+  font-size: var(--track-tile-desc-font-size);
+  font-weight: var(--fw-semibold);
+}
+
+/* Inline SVG icon inside a button; the stroke follows the button's text color (currentColor) */
+.btn-icon {
+  width: var(--btn-icon-size);
+  height: var(--btn-icon-size);
+  flex-shrink: 0;
+}
+
+/* --- Form fields -------------------------------------------------------- */
+
+/* Field border with >= 3:1 non-text contrast (Rule 27) */
+.form-control,
+.form-select,
+.form-check-input {
+  border-color: var(--color-input-border);
+}
+
+/* Disabled (read-only) fields: light tint instead of Bootstrap's gray; border and text stay as they are.
+   Bootstrap's :disabled rule reads --bs-secondary-bg. It is redefined only on the fields,
+   because other components (e.g. the progress bar track) use the same variable. */
+.form-control,
+.form-select {
+  --bs-secondary-bg: var(--color-surface-tint);
+}
+
+/* Bootstrap writes the blue glow and border inside the focus rule, so they are overridden here */
+.form-control:focus,
+.form-select:focus,
+.form-check-input:focus {
+  border-color: var(--color-input-border);
+  box-shadow: none;
+}
+
+/* Checked radio/checkbox in the primary color (Bootstrap writes its own blue inside the rule) */
+.form-check-input:checked {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+/* Readonly field (e.g. "תאריך הבקשה" in section 5): looks locked like a disabled field (Rule 27) */
+.form-control[readonly] {
+  background-color: var(--color-surface-tint);
+}
+
+/* Checked fields in section 5 (.is-valid / .is-invalid): the frame takes the feedback color and doubles in width
+   (inset shadow), like the choice tiles in section 4. Bootstrap writes the color and a glow inside its own rules
+   (also on :focus), so they are overridden here. */
+.form-control.is-valid,
+.form-select.is-valid,
+.form-control.is-valid:focus,
+.form-select.is-valid:focus {
+  --field-feedback-color: var(--bs-form-valid-border-color);
+}
+
+.form-control.is-invalid,
+.form-select.is-invalid,
+.form-control.is-invalid:focus,
+.form-select.is-invalid:focus {
+  --field-feedback-color: var(--bs-form-invalid-border-color);
+}
+
+.form-control.is-valid,
+.form-select.is-valid,
+.form-control.is-invalid,
+.form-select.is-invalid,
+.form-control.is-valid:focus,
+.form-select.is-valid:focus,
+.form-control.is-invalid:focus,
+.form-select.is-invalid:focus {
+  border-color: var(--field-feedback-color);
+  box-shadow: inset 0 0 0 var(--border-width) var(--field-feedback-color);
+}
+
+/* No Bootstrap icons inside checked fields: their colors are fixed inside Bootstrap, and the ✓ / ✗ next to
+   the label (main.js) already say the same thing */
+.form-control.is-valid,
+.form-control.is-invalid {
+  background-image: none;
+}
+
+.form-select.is-valid:not([multiple]):not([size]),
+.form-select.is-invalid:not([multiple]):not([size]) {
+  --bs-form-select-bg-icon: none;
+}
+
+/* Character counter next to "הסבר הצורך" (section 5, main.js): digits keep their width while typing.
+   Near the limit (.is-near-limit, from unitData.ui.charCounter.warnAt) it gets the accent background:
+   the text stays --color-text (black on #FDB61E is about 11:1), and the accent is a background only. */
+.char-counter {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  padding-inline: 0.4em;
+  border-radius: var(--bs-border-radius-pill);
+}
+
+.char-counter.is-near-limit {
+  background-color: var(--color-accent);
+  font-weight: 700;
+}
+
+/* Loading spinner (section 5, "שליחה לאישור מנהל סניף"); Bootstrap draws it in currentColor.
+   Bootstrap's own prefers-reduced-motion rule slows it down. */
+.spinner-border {
+  color: var(--color-primary);
+}
+
+/* --- Hover and focus for every control (Rule 9) ------------------------- */
+
+/* One outline for hover and keyboard focus.
+   No hover outline inside the top navbar or on an unavailable link; footer links get an underline instead.
+   Keyboard focus (WCAG 2.4.7) keeps the outline everywhere. Disabled fields get no hover outline.
+   A radio/checkbox inside a choice tile gets no outline of its own: the whole tile is outlined. */
+.btn:not(.navbar .btn):hover,
+.btn:focus-visible,
+a:not(.navbar a, .merhav-footer a):not([aria-disabled="true"]):hover,
+a:focus-visible,
+.nav-link:focus-visible,
+.navbar-toggler:focus-visible,
+.form-control:hover:not(:disabled, [readonly]),
+.form-select:hover:not(:disabled),
+.form-check-input:not(.merhav-choice .form-check-input):hover:not(:disabled),
+.form-control:focus,
+.form-select:focus,
+.form-check-input:not(.merhav-choice .form-check-input):focus,
+.merhav-choice:not(:has(:disabled)):hover,
+.merhav-choice:has(:focus-visible) {
+  outline: var(--outline-width) solid var(--outline-color);
+  outline-offset: var(--outline-offset);
+}
+
+/* Bootstrap writes a glow inside the nav-link focus rule; the outline replaces it */
+.nav-link:focus-visible {
+  box-shadow: none;
+}
+
+/* --- Progress bar ------------------------------------------------------- */
+
+/* Progress bar color: the only place it is set */
+.progress {
+  --bs-progress-bar-bg: var(--color-primary);
+}
+
+/* ==========================================================================
+   LAYER 3 - Shared components (merhav-*)
+   ========================================================================== */
+
+/* Vertical spacing of every section; the footer keeps its own spacing */
+section {
+  padding-block: var(--space-section-y);
+}
+
+/* Card (Rule 23): explanations, questions, diagram frame */
+.merhav-card {
+  background-color: var(--color-bg);
+  border: 0;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  padding: var(--space-card-padding);
+}
+
+/* One part of the purchase form (sections 3, 4, 5): a thin frame, no shadow */
+.merhav-form-part {
+  background-color: var(--color-bg);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-card-padding);
+}
+
+/* Clickable cue (consultation 3a), for a .btn: a ring and a card shadow in every state, including keyboard focus
+   (the focus outline stays, Rule 9). On hover the ring turns primary. Used on the reveal buttons of the examples
+   (veteran track); the 1·2·3 buttons of section 3 have the "key" look (V3). No movement, so nothing to cancel under prefers-reduced-motion. */
+.merhav-clickable {
+  --bs-btn-focus-box-shadow: var(--shadow-clickable);
+  box-shadow: var(--shadow-clickable);
+}
+
+.merhav-clickable:hover {
+  box-shadow: var(--shadow-clickable-hover);
+}
+
+/* Graphic placeholder: gray box with X (Rule 8) */
+.merhav-placeholder {
+  background-color: var(--color-placeholder);
+  color: var(--color-text);
+  border-radius: var(--radius-lg);
+  min-height: var(--placeholder-min-height);
+  font-family: var(--font-heading);
+  font-size: var(--fs-h2);
+  font-weight: var(--fw-bold);
+}
+
+/* Inside a .ratio box the minimum height goes on the box itself, so the placeholder never spills out of it */
+.ratio:has(> .merhav-placeholder) {
+  min-height: var(--placeholder-min-height);
+}
+
+/* Logo link (navbar + footer): icon + the word "מרחב" in the heading font.
+   Navbar color comes from --bs-navbar-brand-color, footer color from .merhav-footer a. */
+.merhav-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--logo-gap);
+  font-family: var(--font-heading);
+  font-size: var(--fs-h3);
+  font-weight: var(--fw-bold);
+  text-decoration: none;
+}
+
+.merhav-logo-icon {
+  width: var(--logo-icon-size);
+  height: var(--logo-icon-size);
+}
+
+/* Line icon from the SVG sprite: stroke only, in the color of the surrounding text (currentColor).
+   Size comes from the context class (.btn-icon, .chain-icon, .merhav-icon-tile). */
+.merhav-icon {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: var(--icon-stroke-width);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Tone of an info card: one color per card (Rules 23, 24). Read by the icon tile and the corner lines. */
+.merhav-tone-primary {
+  --tone: var(--color-primary);
+  --tone-contrast: var(--color-text-on-primary);
+}
+
+.merhav-tone-accent {
+  --tone: var(--color-accent);
+  --tone-contrast: var(--color-text);
+}
+
+/* Icon tile (Rule 24): square, full background in the card's tone, icon in the matching contrast color */
+.merhav-icon-tile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--icon-tile-size);
+  height: var(--icon-tile-size);
+  border-radius: var(--radius-md);
+  background-color: var(--tone);
+  color: var(--tone-contrast);
+}
+
+.merhav-icon-tile .merhav-icon {
+  width: var(--icon-tile-icon-size);
+  height: var(--icon-tile-icon-size);
+}
+
+/* Corner lines of an info card (Rule 23): top + inline-end corner, and the opposite bottom + inline-start corner.
+   Use together with .merhav-card and a .merhav-tone-* class. Not for practice cards. */
+.merhav-card-lines {
+  position: relative;
+}
+
+.merhav-card-lines::before,
+.merhav-card-lines::after {
+  content: "";
+  position: absolute;
+  width: var(--accent-line-length);
+  height: var(--accent-line-length);
+  border: 0 solid var(--tone);
+  pointer-events: none;
+}
+
+.merhav-card-lines::before {
+  top: 0;
+  inset-inline-end: 0;
+  border-top-width: var(--accent-line-width);
+  border-inline-end-width: var(--accent-line-width);
+  border-start-end-radius: var(--radius-md);
+}
+
+.merhav-card-lines::after {
+  bottom: 0;
+  inset-inline-start: 0;
+  border-bottom-width: var(--accent-line-width);
+  border-inline-start-width: var(--accent-line-width);
+  border-end-start-radius: var(--radius-md);
+}
+
+/* Highlighted surface (Rule 28): light blue panel, no shadow */
+.merhav-highlight {
+  background-color: var(--color-highlight-bg);
+  border-radius: var(--radius-lg);
+  padding: var(--space-card-padding);
+}
+
+/* Smaller highlighted surface, for use inside a card */
+.merhav-highlight-sm {
+  padding: var(--highlight-sm-padding);
+}
+
+/* Short label with an exclamation icon before it (e.g. "! אם חסר פרט:"): prominent size, tight to text, themed color */
+.merhav-icon-label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--icon-gap-tight);
+}
+
+.merhav-icon-label .merhav-icon {
+  width: var(--notice-icon-size);
+  height: var(--notice-icon-size);
+  stroke-width: var(--notice-icon-stroke);
+  color: var(--color-primary);
+  flex-shrink: 0;
+}
+
+/* Form document: a card (use with .merhav-card) with a primary header strip and the form parts below it.
+   No padding on the card itself, so the strip reaches the card's edges. Sections 3, 4 and 5, and the examples. */
+.merhav-form-doc {
+  padding: 0;
+}
+
+/* Header strip: primary background, white text and icon, top corners rounded like the card */
+.merhav-form-doc-header {
+  display: flex;
+  align-items: center;
+  gap: var(--btn-icon-gap);
+  margin: 0;
+  padding: var(--form-doc-header-padding-y) var(--space-card-padding);
+  background-color: var(--color-primary);
+  color: var(--color-text-on-primary);
+  border-start-start-radius: var(--radius-md);
+  border-start-end-radius: var(--radius-md);
+  font-family: var(--font-heading);
+  font-size: var(--fs-body);
+  font-weight: var(--fw-bold);
+}
+
+.merhav-form-doc-icon {
+  flex-shrink: 0;
+  width: var(--form-doc-icon-size);
+  height: var(--form-doc-icon-size);
+}
+
+.merhav-form-doc-body {
+  padding: var(--space-card-padding);
+}
+
+/* Choice tile (Rule 27): one radio/checkbox option. The whole tile is clickable:
+   the label's ::after covers the tile, and a click on the label checks the input.
+   Sequence buttons have their own Bootstrap button variables below. */
+.merhav-choice {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--choice-gap);
+  min-height: var(--btn-min-height);
+  padding: var(--choice-padding-y) var(--choice-padding-x);
+  border: var(--border-width) solid var(--color-input-border);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-bg);
+}
+
+/* The radio/checkbox sits in the flex row instead of Bootstrap's float with a negative margin */
+.merhav-choice .form-check-input {
+  float: none;
+  flex-shrink: 0;
+  margin: 0;
+}
+
+.merhav-choice .form-check-label {
+  cursor: pointer;
+}
+
+.merhav-choice .form-check-label::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+/* Chosen option: primary frame, light tint background */
+.merhav-choice:has(:checked) {
+  border-color: var(--color-primary);
+  background-color: var(--color-surface-tint);
+}
+
+/* Locked tile (after "בדיקה", or over the 2-selection limit in question 2): looks locked like a disabled
+   field (Rule 27) - tint background, default cursor, no hover outline (see the hover rule).
+   Bootstrap fades the label of a disabled option to 50%; here the text stays fully readable,
+   because the chosen answers and ✓ / ✗ stay on screen after the check. The box itself stays faded. */
+.merhav-choice:has(:disabled) {
+  background-color: var(--color-surface-tint);
+}
+
+.merhav-choice .form-check-input:disabled ~ .form-check-label {
+  cursor: default;
+  opacity: 1;
+}
+
+/* Text link with an icon after the text (e.g. "גללו מטה ותגלו" + arrow); color from the link rule */
+.merhav-link-icon {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--btn-icon-gap);
+}
+
+/* Label above a heading (typography table: "תווית מעל כותרת מקטע") */
+.merhav-eyebrow {
+  font-family: var(--font-body);
+  font-size: var(--fs-small);
+  font-weight: var(--fw-bold);
+  color: var(--color-primary);
+}
+
+/* Highlighted word in an h1 (Rules 16, 17): yellow line under the word, behind it, never over the letters */
+.merhav-underline {
+  position: relative;
+  isolation: isolate;
+}
+
+.merhav-underline::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: var(--shape-stroke);
+  background-color: var(--color-shape-1);
+  border-radius: var(--radius-pill);
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Illustration (hero, practice intro, finish stamp): centered in its column, at most --art-max-width wide.
+   Each section sets --art-max-width from its own token. The wrapper is the positioning frame for the dots
+   (merhav-dot), and isolation keeps their z-index: -1 inside it (Rule 17). */
+.merhav-art-wrap {
+  position: relative;
+  isolation: isolate;
+  max-width: var(--art-max-width);
+  margin-inline: auto;
+}
+
+.merhav-art {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Decorative dot (Rules 14, 17): placed by a position class inside a wrapper with position: relative */
+.merhav-dot {
+  position: absolute;
+  translate: -50% -50%;
+  border-radius: var(--radius-round);
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Colored section band (Rule 31): light background, rounded top corners.
+   Pulled up by the corner radius, so the corners show the section above it and not the page background. */
+.merhav-band {
+  background-color: var(--color-surface-tint);
+  border-start-start-radius: var(--radius-lg);
+  border-start-end-radius: var(--radius-lg);
+  margin-top: calc(-1 * var(--radius-lg));
+}
+
+/* Footer: primary background, white text and links, white focus outline (blue on blue is invisible) */
+.merhav-footer {
+  --outline-color: var(--color-text-on-primary);
+  background-color: var(--color-primary);
+  color: var(--color-text-on-primary);
+  padding-block: var(--footer-padding-top) var(--footer-padding-bottom);
+}
+
+.merhav-footer a {
+  color: var(--color-text-on-primary);
+  text-decoration: none;
+}
+
+/* Footer links: underline on hover instead of outline (not on an unavailable link) */
+.merhav-footer a:not([aria-disabled="true"]):hover {
+  text-decoration: underline;
+}
+
+/* Footer logo icon on a white tile, so the blue icon stays visible on the blue footer */
+.merhav-footer .merhav-logo-icon {
+  width: var(--logo-tile-size);
+  height: var(--logo-tile-size);
+  padding: var(--logo-tile-padding);
+  background-color: var(--color-bg);
+  border-radius: var(--radius-sm);
+}
+
+/* Large footer logo: icon on white tile + brand text */
+.merhav-footer-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--logo-gap);
+  font-family: var(--font-heading);
+  font-size: var(--footer-logo-font-size);
+  font-weight: var(--fw-bold);
+  color: var(--color-text-on-primary);
+}
+
+/* Site map navigation: right-aligned wrap on mobile, row with dividers on desktop */
+.merhav-footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--footer-nav-gap-mobile);
+  padding-inline-start: 0;
+  margin-bottom: 0;
+  list-style: none;
+}
+
+@media only screen and (min-width: 992px) {
+  .merhav-footer-nav {
+    gap: 0;
+  }
+
+  .merhav-footer-nav li+li {
+    border-inline-start: var(--border-width) solid var(--color-highlight-bg);
+    padding-inline-start: var(--footer-nav-item-padding);
+    margin-inline-start: var(--footer-nav-item-padding);
+  }
+}
+
+/* Continuous footer text for about, creators and credits (right-aligned (start) on all screen sizes) */
+.merhav-footer-text {
+  font-size: var(--fs-small);
+  line-height: 1.6;
+  text-align: start;
+  max-width: var(--footer-text-max-width);
+  margin-inline-start: 0;
+  margin-inline-end: auto;
+  margin-bottom: var(--footer-text-margin-bottom);
+  color: var(--color-text-on-primary);
+}
+
+/* Links inside the running footer text: permanent underline, so they are not told apart
+   from the surrounding text by context alone (WCAG 1.4.1). The site map keeps .merhav-footer a. */
+.merhav-footer-text a {
+  text-decoration: underline;
+}
+
+/* Bottom full-width divider line marking the end of the page */
+.merhav-footer-divider {
+  border: 0;
+  border-top: var(--border-width) solid var(--color-highlight-bg);
+  opacity: 1;
+  margin: 0;
+}
+
+/* Unavailable links (Rule 10): "עכשיו תורכם" in the menu and footer until Section 4 opens.
+   Stays in the Tab order; aria-disabled tells screen readers it is unavailable. */
+.nav-link-locked {
+  opacity: var(--opacity-locked);
+  cursor: not-allowed;
+}
+
+/* ==========================================================================
+   LAYER 4 - Section-specific rules (only var(--...) values)
+   ========================================================================== */
+
+/* --- LMS notice (Bootstrap alert-warning, above the hero) ---------------- */
+
+/* Bootstrap gives the yellow background and layout; we set only the kit text, border, radius and font */
+.lms-notice {
+  --bs-alert-color: var(--color-text);
+  --bs-alert-border-color: var(--color-accent);
+  --bs-alert-border-radius: var(--radius-sm);
+  border-width: var(--outline-width);
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  font-weight: var(--fw-semibold);
+}
+
+/* --- Section 0 - Hero --------------------------------------------------- */
+
+.hero {
+  /* No horizontal scroll from the dots (Rule 19) */
+  overflow-x: clip;
+  /* Illustration size (merhav-art-wrap): limited on mobile, full column on desktop */
+  --art-max-width: var(--hero-art-max-width);
+}
+
+/* After "המשך" (the track hero is shown): larger illustration on mobile, so the hero keeps its height.
+   CSS only, so it applies on restore too */
+.hero:has(#track-hero:not([hidden])) {
+  --art-max-width: var(--hero-art-max-width-after);
+}
+
+/* Raised hero action button (Rule 30): "מתחילים" and "המשך"; keeps the shadow on keyboard focus too */
+.hero-cta {
+  --bs-btn-focus-box-shadow: var(--shadow-raised);
+  box-shadow: var(--shadow-raised);
+}
+
+/* "המשך" in the track choice: larger text and touch target (Rule 25 exception, V2); bold via fw-bold in the HTML */
+.hero-continue {
+  --bs-btn-font-size: var(--fs-h3);
+  min-height: var(--hero-btn-min-height);
+}
+
+/* "מתחילים": 52px touch target below 992px (Rule 25 exception, V2), the regular height on desktop */
+#track-hero .hero-cta {
+  min-height: var(--hero-btn-min-height);
+}
+
+@media only screen and (min-width: 992px) {
+  #track-hero .hero-cta {
+    min-height: var(--btn-min-height);
+  }
+}
+
+/* Dot positions in % of the illustration, so they scale with it (Rule 19).
+   Physical left/top: the illustration itself is not mirrored in RTL. Dots 4-5 are desktop only (HTML). */
+.hero-dot-1 {
+  left: 8%;
+  top: 22%;
+  width: var(--shape-dot-md);
+  height: var(--shape-dot-md);
+  background-color: var(--color-shape-1);
+}
+
+.hero-dot-2 {
+  left: 93%;
+  top: 84%;
+  width: var(--shape-dot-sm);
+  height: var(--shape-dot-sm);
+  background-color: var(--color-shape-strong);
+}
+
+.hero-dot-3 {
+  left: 90%;
+  top: 10%;
+  width: var(--shape-dot-md);
+  height: var(--shape-dot-md);
+  background-color: var(--color-shape-2);
+}
+
+.hero-dot-4 {
+  left: 15%;
+  top: 92%;
+  width: var(--shape-dot-sm);
+  height: var(--shape-dot-sm);
+  background-color: var(--color-shape-3);
+}
+
+.hero-dot-5 {
+  left: 97%;
+  top: 46%;
+  width: var(--shape-dot-sm);
+  height: var(--shape-dot-sm);
+  background-color: var(--color-shape-4);
+}
+
+/* --- Section 1 - "למה לי?" layout ---------------------------------------- */
+
+/* V2: one column at every width (Bootstrap row of col-12), so the DOM order is the visual order:
+   heading and highlighted surface, diagram, button. */
+
+/* Smaller top padding than the other sections (canvas), so the diagram and button fit on screen on arrival.
+   The bottom padding stays --space-section-y */
+#why {
+  padding-top: var(--why-padding-top);
+}
+
+/* Highlighted surface with both sentences: full width below 992px (the container is narrower than the token),
+   at most --why-highlight-max-width from 992px; at the start (right) side */
+.merhav-why-highlight {
+  max-width: var(--why-highlight-max-width);
+}
+
+/* Button to the track's first section: 52px touch target (Rule 25 exception, V2); full width below 576px
+   comes from d-grid on its wrapper */
+.merhav-why-cta {
+  min-height: var(--hero-btn-min-height);
+}
+
+/* --- Section 1 - Flowchart diagram -------------------------------------- */
+
+/* Flowchart container: block (full width up to the max), centered */
+.chain-flow {
+  max-width: var(--chain-diagram-max-width);
+  margin-inline: auto;
+}
+
+/* From 992px: if the horizontal diagram is wider than the column (text-only zoom 200%), it scrolls
+   inside itself, not the page - documented exception, WCAG 1.4.10 two-dimensional content (Rule 33).
+   Room for the pills' shadow below and on the right, and a negative margin so "מבקש" stays at the column edge */
+@media only screen and (min-width: 992px) {
+  .chain-flow {
+    overflow-x: auto;
+    padding-block-end: var(--chain-flow-shadow-space);
+    padding-inline-start: var(--chain-flow-shadow-space);
+    margin-inline-start: calc(-1 * var(--chain-flow-shadow-space));
+  }
+}
+
+/* Centered step in the main spine ("מבקש", "רכז רכש", "חסרים פרטים?") */
+.chain-step-center {
+  display: flex;
+  justify-content: center;
+  position: relative;
+  z-index: 2;
+}
+
+/* Step pill: white background, pill radius, card shadow, bold text, start icon tile */
+.chain-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--chain-pill-gap);
+  background-color: var(--color-bg);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-card);
+  padding-block: var(--chain-pill-padding-y);
+  padding-inline-start: var(--chain-pill-padding-y);
+  padding-inline-end: var(--chain-pill-padding-x);
+  font-size: var(--chain-pill-font-size);
+  color: var(--color-text);
+  white-space: nowrap;
+  position: relative;
+  z-index: 2;
+}
+
+/* Pill icon tile size and circular shape */
+.chain-pill .merhav-icon-tile {
+  width: var(--chain-pill-icon-size);
+  height: var(--chain-pill-icon-size);
+  border-radius: var(--radius-round);
+  flex-shrink: 0;
+}
+
+/* Scaled SVG icon inside pill icon tile */
+.chain-pill .merhav-icon-tile .merhav-icon {
+  width: var(--chain-pill-icon-tile-svg-size);
+  height: var(--chain-pill-icon-tile-svg-size);
+}
+
+/* Decision badge: white background, pill radius, primary border, text in --color-text, no icon */
+.chain-badge-check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-bg);
+  border: var(--chain-line-width) solid var(--color-primary);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-card);
+  padding: var(--chain-badge-padding-y) var(--chain-badge-padding-x);
+  color: var(--color-text);
+  font-size: var(--fs-small);
+  white-space: nowrap;
+  position: relative;
+  z-index: 2;
+}
+
+/* Vertical stem connector between steps: the line is a flex item, centered and stretched to the height */
+.chain-connector-v {
+  display: flex;
+  justify-content: center;
+  height: var(--chain-connector-length);
+}
+
+.chain-connector-v::before {
+  content: "";
+  width: var(--chain-line-width);
+  background-color: var(--color-primary);
+}
+
+/* Detour stage: spine in the center, branch to the left with two horizontal connector arrows */
+.chain-detour-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: var(--chain-detour-min-height);
+}
+
+/* Detour branch: starts at the spine and extends leftwards (inline-end in RTL) */
+.chain-detour-branch {
+  position: absolute;
+  inset-inline-start: var(--chain-spine-position);
+  top: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  z-index: 2;
+}
+
+/* Detour connectors: column containing top and bottom horizontal connector arrows */
+.chain-detour-connectors {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: var(--chain-detour-arrow-length);
+  height: var(--chain-detour-arrows-gap);
+  flex-shrink: 0;
+}
+
+/* Detour arrow: label centered over the horizontal line */
+.chain-detour-arrow {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Detour arrow line: full width between spine and pill side.
+   Flex container, so the arrowhead (::after) is centered on the line without offsets */
+.chain-detour-line {
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  height: var(--chain-line-width);
+  background-color: var(--color-primary);
+}
+
+/* Arrowhead: top arrow points left (inline-end in RTL) touching manager pill */
+.chain-detour-arrow-to .chain-detour-line {
+  justify-content: flex-end;
+}
+
+.chain-detour-arrow-to .chain-detour-line::after {
+  content: "";
+  border-inline-start: var(--chain-arrow-length) solid var(--color-primary);
+  border-block: var(--chain-arrow-size) solid transparent;
+}
+
+/* Arrowhead: bottom arrow points right (inline-start in RTL) touching center spine */
+.chain-detour-arrow-back .chain-detour-line::after {
+  content: "";
+  border-inline-end: var(--chain-arrow-length) solid var(--color-primary);
+  border-block: var(--chain-arrow-size) solid transparent;
+}
+
+/* Detour label ("לאישור", "מאושר"): bold primary text, line height from lh-1 in the HTML.
+   "לאישור" sits above its line */
+.chain-detour-label {
+  font-size: var(--chain-detour-label-font-size);
+  font-weight: var(--fw-bold);
+  color: var(--color-primary);
+  white-space: nowrap;
+  margin-bottom: var(--chain-label-gap);
+}
+
+/* "מאושר" sits below its line (V2). Out of the flow, so the line keeps its place at the bottom of
+   the connectors. Its edge is --chain-label-gap away from the spine's side: the word is almost as
+   wide as the arrow and used to touch the spine (milestone C) */
+.chain-detour-arrow-back .chain-detour-label {
+  position: absolute;
+  top: calc(var(--chain-line-width) + var(--chain-label-gap));
+  inset-inline-start: calc(var(--chain-line-width) / 2 + var(--chain-label-gap));
+  margin-bottom: 0;
+}
+
+/* Detour pill for manager: sits to the left of the connector arrows */
+.chain-pill-manager {
+  flex-shrink: 0;
+  z-index: 3;
+}
+
+/* Central spine with downward arrowhead before "רכז רכש". Centered on --chain-spine-position;
+   flex container, so the arrowhead (::after) sits centered at its bottom */
+.chain-detour-spine {
+  position: absolute;
+  top: calc(-1 * var(--chain-detour-spine-overlap));
+  bottom: 0;
+  inset-inline-start: calc(var(--chain-spine-position) - var(--chain-line-width) / 2);
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  width: var(--chain-line-width);
+  background-color: var(--color-primary);
+  z-index: 1;
+}
+
+.chain-detour-spine::after {
+  content: "";
+  flex-shrink: 0;
+  border-top: var(--chain-arrow-length) solid var(--color-primary);
+  border-left: var(--chain-arrow-size) solid transparent;
+  border-right: var(--chain-arrow-size) solid transparent;
+}
+
+/* Outcome stage: fork connector + two result cards */
+.chain-step-outcomes {
+  position: relative;
+}
+
+/* Fork connector track with horizontal bar and two vertical drops.
+   Flex container, so the stem is centered at the top without offsets */
+.chain-fork-track {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  height: var(--chain-fork-track-height);
+}
+
+.chain-fork-stem {
+  width: var(--chain-line-width);
+  height: var(--chain-fork-stem-length);
+  background-color: var(--color-primary);
+}
+
+.chain-fork-bar {
+  position: absolute;
+  top: var(--chain-fork-stem-length);
+  inset-inline: var(--chain-fork-arm-inset);
+  height: var(--chain-line-width);
+  background-color: var(--color-primary);
+}
+
+/* Drops: from the bar to the bottom of the track, centered on the bar's ends */
+.chain-fork-drop {
+  position: absolute;
+  top: var(--chain-fork-stem-length);
+  bottom: 0;
+  width: var(--chain-line-width);
+  background-color: var(--color-primary);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.chain-fork-drop::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  border-top: var(--chain-arrow-length) solid var(--color-primary);
+  border-left: var(--chain-arrow-size) solid transparent;
+  border-right: var(--chain-arrow-size) solid transparent;
+}
+
+.chain-fork-drop-right {
+  inset-inline-start: calc(var(--chain-fork-arm-inset) - var(--chain-line-width) / 2);
+}
+
+.chain-fork-drop-left {
+  inset-inline-end: calc(var(--chain-fork-arm-inset) - var(--chain-line-width) / 2);
+}
+
+/* Decision labels ("לא", "כן"), V2: just below the fork bar, on the inner side of each drop.
+   The drop is --chain-line-width wide, so that offset puts the label against the line's side.
+   Line height from lh-1 in the HTML */
+.chain-fork-label {
+  position: absolute;
+  top: calc(var(--chain-line-width) + var(--chain-label-gap));
+  font-size: var(--fs-small);
+  font-weight: var(--fw-bold);
+  color: var(--color-primary);
+  white-space: nowrap;
+}
+
+/* "לא": left of the right drop */
+.chain-fork-drop-right .chain-fork-label {
+  inset-inline-start: var(--chain-line-width);
+  margin-inline-start: var(--chain-label-gap);
+}
+
+/* "כן": right of the left drop */
+.chain-fork-drop-left .chain-fork-label {
+  inset-inline-end: var(--chain-line-width);
+  margin-inline-end: var(--chain-label-gap);
+}
+
+/* Outcome cards row: 2 equal columns side by side even on mobile */
+.chain-cards-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--chain-cards-gap);
+  position: relative;
+  z-index: 2;
+}
+
+/* Individual outcome card */
+.chain-card {
+  background-color: var(--color-bg);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  padding: var(--chain-card-padding);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Full request card: primary top stripe */
+.chain-card-full {
+  border-top: var(--chain-card-stripe-height) solid var(--color-primary);
+}
+
+/* Missing request card: accent top stripe */
+.chain-card-missing {
+  border-top: var(--chain-card-stripe-height) solid var(--color-accent);
+}
+
+/* Card title: margin below from mb-1 in the HTML */
+.chain-card-title {
+  font-size: var(--fs-body);
+  font-weight: var(--fw-bold);
+  color: var(--color-text);
+}
+
+/* Card description: margin from mb-0 in the HTML */
+.chain-card-desc {
+  font-size: var(--fs-small);
+  color: var(--color-text);
+  line-height: var(--chain-card-desc-line-height);
+}
+
+/* --- Section 1 - horizontal diagram from 992px (V2) --------------------- */
+/* Same <ol>, same DOM order. Rules 33 in design-tokens-merhav.md */
+@media only screen and (min-width: 992px) {
+  /* Right to left: requester (two equal halves, so its middle is a grid line for the return line),
+     manager stop (takes the extra width), coordinator, connector, badge, fork + cards + return lane
+     (shrinks between 992 and 1199px). Rows: the return line on top, then two 1fr rows that are always
+     equal, so the main line (between them) is at mid-height */
+  .chain-flow > ol {
+    display: grid;
+    grid-template-columns:
+      auto
+      auto
+      minmax(min-content, 1fr)
+      auto
+      var(--chain-main-gap)
+      auto
+      minmax(min-content, calc(2 * var(--chain-fork-arm-length) + var(--chain-line-width) + var(--chain-card-max-width) + var(--chain-return-lane)));
+    grid-template-rows: var(--chain-return-top) 1fr auto 1fr;
+    grid-template-areas:
+      ".         .         .     .           .         .     .       "
+      "requester requester .     coordinator connector badge outcomes"
+      "requester requester .     coordinator connector badge outcomes"
+      "requester requester stage coordinator connector badge outcomes";
+    align-items: center;
+  }
+
+  /* Main line: the row between the two 1fr rows, from the requester to the badge, behind the pills */
+  .chain-flow > ol::before {
+    content: "";
+    grid-row: 3;
+    grid-column: 1 / 7;
+    height: var(--chain-line-width);
+    background-color: var(--color-primary);
+  }
+
+  /* Requester: the dashed return line comes down to it from the top row (::before), and an equal
+     empty ::after below keeps the pill on the main line */
+  .chain-flow > ol > li:first-child {
+    grid-area: requester;
+    align-self: stretch;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .chain-flow > ol > li:first-child::before {
+    content: "";
+    flex: 1;
+    border-inline-start: var(--chain-line-width) dashed var(--color-primary);
+  }
+
+  .chain-flow > ol > li:first-child::after {
+    content: "";
+    flex: 1;
+  }
+
+  /* Return arrowhead pointing down into the requester pill, centered on it */
+  .chain-flow > ol > li:first-child .chain-pill::before {
+    content: "";
+    position: absolute;
+    bottom: 100%;
+    inset-inline: 0;
+    width: 0;
+    margin-inline: auto;
+    border-inline: var(--chain-arrow-size) solid transparent;
+    border-top: var(--chain-arrow-length) solid var(--color-primary);
+  }
+
+  /* Dashed return line, top row: from the middle of "מבקש" to the left edge of the diagram, with both
+     legs down to the end of the row. Half a line to the right, so its leg is on the requester's middle */
+  .chain-return-track {
+    grid-row: 1;
+    grid-column: 2 / -1;
+    align-self: stretch;
+    margin-inline-start: calc(var(--chain-line-width) / -2);
+    border: var(--chain-line-width) dashed var(--color-primary);
+    border-bottom: 0;
+  }
+
+  /* Coordinator and badge: arrowhead pointing left (inline-end) into the pill,
+     centered on it (not stretched to the li's height) */
+  .chain-detour-stage + .chain-step-center {
+    grid-area: coordinator;
+    align-items: center;
+  }
+
+  .chain-connector-v + .chain-step-center {
+    grid-area: badge;
+    align-items: center;
+  }
+
+  .chain-detour-stage + .chain-step-center::before,
+  .chain-connector-v + .chain-step-center::before {
+    content: "";
+    border-inline-start: var(--chain-arrow-length) solid var(--color-primary);
+    border-block: var(--chain-arrow-size) solid transparent;
+  }
+
+  /* Connector: a gap of --chain-main-gap on the main line */
+  .chain-connector-v {
+    grid-area: connector;
+    height: auto;
+  }
+
+  .chain-connector-v::before {
+    display: none;
+  }
+
+  /* Manager stop: below the main line - two vertical arrows, the manager under them */
+  .chain-detour-stage {
+    grid-area: stage;
+    align-self: stretch;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .chain-detour-spine {
+    display: none;
+  }
+
+  .chain-detour-branch {
+    position: static;
+    flex-direction: column;
+  }
+
+  .chain-detour-connectors {
+    flex-direction: row;
+    justify-content: center;
+    gap: var(--chain-detour-arrows-gap);
+    width: auto;
+    height: var(--chain-detour-arrow-length);
+  }
+
+  .chain-detour-arrow {
+    flex-direction: row;
+  }
+
+  /* "מאושר" on the left of its arrow */
+  .chain-detour-arrow-back {
+    flex-direction: row-reverse;
+  }
+
+  .chain-detour-line {
+    flex-direction: column;
+    width: var(--chain-line-width);
+    height: auto;
+  }
+
+  /* "לאישור": arrowhead down, at the bottom (justify-content: flex-end from the mobile rule) */
+  .chain-detour-arrow-to .chain-detour-line::after {
+    border: 0;
+    border-inline: var(--chain-arrow-size) solid transparent;
+    border-top: var(--chain-arrow-length) solid var(--color-primary);
+  }
+
+  /* "מאושר": arrowhead up, at the top, touching the main line */
+  .chain-detour-arrow-back .chain-detour-line::after {
+    border: 0;
+    border-inline: var(--chain-arrow-size) solid transparent;
+    border-bottom: var(--chain-arrow-length) solid var(--color-primary);
+  }
+
+  /* "לאישור" on the right of its arrow */
+  .chain-detour-label {
+    margin-bottom: 0;
+    margin-inline-end: var(--chain-label-gap);
+  }
+
+  .chain-detour-arrow-back .chain-detour-label {
+    position: static;
+    margin-inline: var(--chain-label-gap) 0;
+  }
+
+  /* Outcomes: fork track, then the two cards and the return lane. Stretched to the full height of the
+     two 1fr rows, so the cards start right under the return line's top row */
+  .chain-step-outcomes {
+    grid-area: outcomes;
+    align-self: stretch;
+    display: flex;
+  }
+
+  /* Fork track: stem | fork line | arms. Rows: half a card, half a card, gap, half, half -
+     so each arm is at the center of its card and the fork line runs between them */
+  .chain-fork-track {
+    display: grid;
+    grid-template-columns: var(--chain-fork-arm-length) var(--chain-line-width) var(--chain-fork-arm-length);
+    grid-template-rows: 1fr 1fr var(--chain-cards-gap) 1fr 1fr;
+    flex-shrink: 0;
+    height: auto;
+  }
+
+  .chain-fork-stem {
+    grid-column: 1;
+    grid-row: 1 / 6;
+    align-self: center;
+    width: auto;
+    height: var(--chain-line-width);
+  }
+
+  .chain-fork-bar {
+    position: static;
+    grid-column: 2;
+    grid-row: 2 / 5;
+    height: auto;
+  }
+
+  .chain-fork-drop {
+    position: relative;
+    top: auto;
+    bottom: auto;
+    grid-column: 3;
+    align-self: center;
+    flex-direction: row;
+    justify-content: flex-end;
+    width: auto;
+    height: var(--chain-line-width);
+  }
+
+  /* "כן" to "בקשה חסרה" (top) */
+  .chain-fork-drop-left {
+    grid-row: 1 / 3;
+    inset-inline-end: auto;
+  }
+
+  /* "לא" to "בקשה מלאה" (bottom) */
+  .chain-fork-drop-right {
+    grid-row: 4 / 6;
+    inset-inline-start: auto;
+  }
+
+  /* Arm arrowhead pointing left (inline-end) into the card */
+  .chain-fork-drop::after {
+    position: static;
+    border: 0;
+    border-block: var(--chain-arrow-size) solid transparent;
+    border-inline-start: var(--chain-arrow-length) solid var(--color-primary);
+  }
+
+  /* "כן" / "לא": right of the fork line, above their arm */
+  .chain-fork-label {
+    top: auto;
+    bottom: calc(var(--chain-line-width) + var(--chain-label-gap));
+  }
+
+  .chain-fork-drop-right .chain-fork-label,
+  .chain-fork-drop-left .chain-fork-label {
+    inset-inline-start: auto;
+    inset-inline-end: calc(var(--chain-fork-arm-length) + var(--chain-line-width) + var(--chain-label-gap));
+    margin-inline: 0;
+  }
+
+  /* Cards and return lane. Same rows as the fork track: each card on two rows - same height,
+     "בקשה חסרה" on top (DOM order unchanged) */
+  .chain-cards-row {
+    flex-grow: 1;
+    gap: 0;
+    grid-template-columns: 1fr var(--chain-return-lane);
+    grid-template-rows: 1fr 1fr var(--chain-cards-gap) 1fr 1fr;
+  }
+
+  .chain-card-missing {
+    grid-column: 1;
+    grid-row: 1 / 3;
+  }
+
+  .chain-card-full {
+    grid-column: 1;
+    grid-row: 4 / 6;
+  }
+
+  /* Return lane: from the top of "בקשה חסרה" down to its middle (the "כן" arm's height), then into the card.
+     Half a line lower, so the short line is on the middle */
+  .chain-cards-row::after {
+    content: "";
+    grid-column: 2;
+    grid-row: 1;
+    margin-bottom: calc(var(--chain-line-width) / -2);
+    border-inline-end: var(--chain-line-width) dashed var(--color-primary);
+    border-bottom: var(--chain-line-width) dashed var(--color-primary);
+  }
+
+  /* Card: icon on the right over both rows, title and description on its left */
+  .chain-card {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: var(--chain-cards-gap);
+    align-content: center;
+  }
+
+  .chain-card .merhav-icon-tile {
+    grid-row: 1 / 3;
+    align-self: center;
+  }
+}
+
+/* --- Section 3 - Form structure & progress (V3) ------------------------ */
+
+/* Smaller top padding than the other sections (stage 2 and mobile), so the form (desktop) or one part (mobile) fits on the screen on arrival.
+   The bottom padding stays --space-section-y */
+#form {
+  padding-top: var(--form-padding-top);
+}
+
+/* Layout: a grid of the h2, the meter, the explanation card, the mobile row of part buttons, the hint,
+   the form document and "להמשך" (DOM order). The order on screen comes from the areas; nothing moves in the DOM.
+   Below 992px, one part at a time, one column (no meter, d-none d-lg-block):
+   opening state - h2 ← card ← row of buttons ← hint (← "להמשך" at 3/3);
+   a part (the form has .has-active-part) - h2 ← row of buttons ← the form with that part only ← card ← "להמשך". */
+.merhav-form-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "heading"
+    "card"
+    "tabs"
+    "hint"
+    "continue";
+  row-gap: var(--form-layout-gap);
+  align-items: start;
+}
+
+.merhav-form-layout:has(.has-active-part) {
+  grid-template-areas:
+    "heading"
+    "tabs"
+    "form"
+    "card"
+    "continue";
+}
+
+/* Below 992px: hidden in the opening state - the form; while a part is open - the other parts, the hint
+   and "אחרי שתפתחו את שלושתם..." in the card. From 992px they are all shown again (media query below);
+   the hint stays hidden there by d-lg-none. */
+.merhav-form-structure-doc:not(.has-active-part),
+.merhav-form-structure-doc .hotspot-part:not(.is-active),
+.merhav-form-layout:has(.has-active-part) .merhav-form-hint,
+.merhav-form-layout:has(.has-active-part) .merhav-form-card-note {
+  display: none;
+}
+
+/* The section name, outside the card and visible in every state (stage 2) */
+.merhav-form-heading {
+  grid-area: heading;
+}
+
+.merhav-form-meter {
+  grid-area: meter;
+  align-self: stretch;
+}
+
+/* Compact spacing shared by section 3 and desktop choice questions; field typography stays unchanged */
+.merhav-form-compact {
+  --form-doc-header-padding-y: var(--form-structure-header-padding-y);
+}
+
+.merhav-form-structure-doc,
+.merhav-check-q1 #check-form-column {
+  grid-area: form;
+}
+
+.merhav-form-compact .merhav-form-doc-body {
+  padding: var(--form-doc-body-padding);
+  gap: var(--form-doc-parts-gap);
+}
+
+/* "להמשך": hidden until all 3 parts were opened; full width on mobile, from 992px aligned to the card's start (right) edge */
+.merhav-form-continue {
+  grid-area: continue;
+  justify-self: stretch;
+}
+
+/* Mobile row of part buttons and the hint under it (both d-lg-none) */
+.merhav-form-tabs {
+  grid-area: tabs;
+}
+
+.merhav-form-hint {
+  grid-area: hint;
+}
+
+/* From 992px: two equal halves, the same in both states. Right: the h2 above meter + gap + card, and "להמשך" under
+   the card. Left: the form with all three parts, in the same row as the card; both are stretched to the row's
+   height, so they are the same height and aligned top and bottom (align-items: stretch).
+   The last track (--form-doc-column-width) is exactly half, so meter + gap + card is the other half. */
+@media only screen and (min-width: 992px) {
+  .merhav-form-layout,
+  .merhav-form-layout:has(.has-active-part) {
+    grid-template-columns:
+      var(--form-meter-width) var(--form-meter-gap) minmax(0, 1fr) var(--form-layout-gap) var(--form-doc-column-width);
+    grid-template-areas:
+      "heading heading heading . ."
+      "meter . card . form"
+      ". . continue . .";
+    align-items: stretch;
+  }
+
+  .merhav-form-structure-doc:not(.has-active-part),
+  .merhav-form-structure-doc .hotspot-part:not(.is-active),
+  .merhav-form-layout:has(.has-active-part) .merhav-form-hint,
+  .merhav-form-layout:has(.has-active-part) .merhav-form-card-note {
+    display: block;
+  }
+
+  .merhav-form-continue {
+    justify-self: start;
+  }
+}
+
+/* Explanation card: one card for all states (opening state or one part). Info card with corner lines (Rule 23).
+   From 992px it shares a grid row with the form and is stretched to its height (the layout's align-items),
+   so both are the same height and aligned top and bottom; the form does not change, so the height is the same
+   in all states. Auto height below 992px. */
+.merhav-form-card {
+  grid-area: card;
+  padding: var(--form-card-padding-y) var(--space-card-padding);
+}
+
+.merhav-form-card h3 {
+  font-size: var(--form-card-title-size);
+}
+
+/* "דוגמה:" in the card: smaller padding on mobile (--form-example-padding) */
+.merhav-form-card .merhav-highlight-sm {
+  padding: var(--form-example-padding);
+}
+
+/* Content area (the live region): takes the free height; scrolls only as a guard, never in the normal state */
+.merhav-form-card-content {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+/* Thin divider above "אחרי שתפתחו את שלושתם..." at the bottom of the card */
+.merhav-form-card-note {
+  border-top: var(--border-width) solid var(--color-border);
+}
+
+/* Smaller number circles in the list of parts (opening state) */
+.merhav-form-intro-steps .merhav-order-num {
+  --num-size: var(--form-step-num-size);
+  font-size: var(--fs-small);
+}
+
+/* Form part with a 1·2·3 button. The legend is the fieldset's first child, so it names the group
+   for screen readers; the button comes after it in the HTML and is placed at the start of the legend's line. */
+.hotspot-part {
+  position: relative;
+}
+
+.merhav-form-compact .merhav-form-part {
+  padding: var(--form-part-padding-y) var(--form-part-padding-x);
+}
+
+/* The part that is open now: a 2px primary frame (border + 1px ring, so nothing moves) */
+.hotspot-part.is-active {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 var(--border-width) var(--color-primary);
+}
+
+/* While a part is open, only the fields of the other parts are dimmed (they are disabled anyway).
+   The legend and the 1·2·3 button keep full strength. */
+.merhav-form-doc.has-active-part .hotspot-part:not(.is-active) .hotspot-fields {
+  opacity: var(--opacity-inactive);
+}
+
+.hotspot-legend {
+  display: flex;
+  align-items: center;
+  min-height: var(--hotspot-size);
+  padding-inline-start: calc(var(--hotspot-size) + var(--hotspot-legend-gap));
+}
+
+.hotspot-part>.hotspot-btn {
+  position: absolute;
+  top: var(--form-part-padding-y);
+  inset-inline-start: var(--form-part-padding-x);
+}
+
+/* The fields of a part: smaller gutters through Bootstrap's --bs-gutter-*, and a smaller gap under the labels.
+   Labels and fields keep Bootstrap's size and padding ("הסבר הצורך" is one row: rows="1" in the HTML) */
+.merhav-form-compact .row {
+  --bs-gutter-x: var(--form-fields-gutter-x);
+  --bs-gutter-y: var(--form-fields-gutter-y);
+}
+
+.merhav-form-compact .form-label {
+  margin-bottom: var(--form-label-gap);
+}
+
+/* Round 1·2·3 "key" buttons (Rules 25, 30): Bootstrap btn-primary through --bs-btn-*; the shadow is a direct
+   box-shadow, because Bootstrap applies .btn shadows only with $enable-shadows. The focus shadow keeps the look
+   (the focus outline stays, Rule 9). The open part's button (aria-expanded="true") looks pressed. */
+.hotspot-btn {
+  --bs-btn-border-radius: var(--radius-round);
+  --bs-btn-font-family: var(--font-heading);
+  --bs-btn-focus-box-shadow: var(--shadow-key);
+  width: var(--hotspot-size);
+  height: var(--hotspot-size);
+  padding: 0;
+  gap: var(--icon-gap-tight);
+  box-shadow: var(--shadow-key);
+}
+
+.hotspot-btn[aria-expanded="true"] {
+  --bs-btn-focus-box-shadow: var(--shadow-key-pressed);
+  box-shadow: var(--shadow-key-pressed);
+}
+
+/* Opened at least once: number + ✓, the button stays round */
+.hotspot-btn.is-completed::after {
+  content: "✓";
+  font-size: var(--fs-small);
+  line-height: 1;
+  color: var(--color-text-on-primary);
+  font-weight: var(--fw-bold);
+}
+
+/* A button in the mobile row of parts: number (--fs-body) above the name (--fs-small), both bold.
+   Bootstrap .btn through --bs-btn-*; the three states change only the local --tab-* variables,
+   and the same colors serve hover and active (no color change on hover, Rule 9; the hover outline is shared).
+   Not opened yet: white, --border-width in --color-border (as in the V3 canvas; the button is named by its text).
+   Opened: a 2px primary frame and ✓ next to the number. Open now (aria-expanded="true"): primary fill, no visible frame. */
+.merhav-form-tab {
+  --tab-color: var(--color-text);
+  --tab-bg: var(--color-bg);
+  --tab-border-color: var(--color-border);
+  --bs-btn-color: var(--tab-color);
+  --bs-btn-bg: var(--tab-bg);
+  --bs-btn-border-color: var(--tab-border-color);
+  --bs-btn-hover-color: var(--tab-color);
+  --bs-btn-hover-bg: var(--tab-bg);
+  --bs-btn-hover-border-color: var(--tab-border-color);
+  --bs-btn-active-color: var(--tab-color);
+  --bs-btn-active-bg: var(--tab-bg);
+  --bs-btn-active-border-color: var(--tab-border-color);
+  --bs-btn-border-width: var(--border-width);
+  --bs-btn-border-radius: var(--radius-md);
+  --bs-btn-font-weight: var(--fw-bold);
+  flex-direction: column;
+  gap: 0;
+  min-height: var(--form-tab-min-height);
+  padding: var(--form-tab-padding);
+  line-height: var(--form-tab-line-height);
+}
+
+.merhav-form-tab.is-completed {
+  --tab-border-color: var(--color-primary);
+  --bs-btn-border-width: var(--form-tab-opened-border-width);
+}
+
+.merhav-form-tab[aria-expanded="true"] {
+  --tab-color: var(--color-text-on-primary);
+  --tab-bg: var(--color-primary);
+  --tab-border-color: var(--color-primary);
+}
+
+.merhav-form-tab-num {
+  font-size: var(--fs-body);
+}
+
+.merhav-form-tab-name {
+  font-size: var(--fs-small);
+}
+
+.merhav-form-tab.is-completed .merhav-form-tab-num::after {
+  content: "✓";
+  margin-inline-start: var(--icon-gap-tight);
+}
+
+/* Visually hidden below 992px only, still read by screen readers (Bootstrap has no responsive .visually-hidden):
+   the h3 in the card and the legends of section 3 (the row of buttons names the part). */
+.merhav-visually-hidden-mobile {
+  position: absolute;
+  inline-size: var(--border-width);
+  block-size: var(--border-width);
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media only screen and (min-width: 992px) {
+  .merhav-visually-hidden-mobile {
+    position: static;
+    inline-size: auto;
+    block-size: auto;
+    overflow: visible;
+    clip-path: none;
+    white-space: normal;
+  }
+}
+
+/* Vertical progress bar. Bootstrap's own prefers-reduced-motion rule turns the transition off. */
+.progress-vertical {
+  --bs-progress-height: var(--progress-bar-height);
+  --bs-progress-border-radius: var(--progress-bar-width);
+  --bs-progress-bar-transition: height var(--transition-duration) ease;
+  width: var(--progress-bar-width);
+  flex-direction: column;
+}
+
+/* The bar fills from the top; main.js sets its height */
+.progress-vertical .progress-bar {
+  width: 100%;
+  height: 0%;
+}
+
+/* Horizontal mode reuses the existing meter in the mobile ordering or practice slot */
+.merhav-progress-horizontal {
+  --bs-progress-height: var(--progress-bar-width);
+  --bs-progress-border-radius: var(--progress-bar-width);
+  --bs-progress-bar-transition: var(--transition-duration);
+}
+
+/* --- Veteran track - Examples of returned requests ---------------------- */
+
+/* Reveal button: one clickable area per example that holds the example's fields (label + red-framed value).
+   No frame of its own: the ring and shadow come from .merhav-clickable. Text stays black in every state.
+   The correct version opens below it in a .feedback-alert-correct panel
+   (green frame, black text: --color-correct is only 2.9:1 against white). */
+.merhav-reveal-btn {
+  --bs-btn-color: var(--color-text);
+  --bs-btn-bg: var(--color-bg);
+  --bs-btn-border-radius: var(--radius-sm);
+  --bs-btn-hover-color: var(--color-text);
+  --bs-btn-hover-bg: var(--color-bg);
+  --bs-btn-active-color: var(--color-text);
+  --bs-btn-active-bg: var(--color-bg);
+  text-align: start;
+  white-space: normal;
+}
+
+/* One field with the mistake, inside the reveal button: Bootstrap's .form-control look with a red frame.
+   The ✗ circle + "(שגוי)" (main.js, .choice-mark-labeled) sit next to it, outside the frame (Rule 5). */
+.merhav-reveal-value {
+  border-color: var(--color-wrong);
+  border-width: var(--outline-width);
+}
+
+/* After the reveal (main.js, showExampleRevealed): the reveal button loses the clickable ring and shadow
+   in every state; the focus outline stays (Rule 9) */
+.is-revealed .merhav-clickable,
+.is-revealed .merhav-clickable:hover {
+  --bs-btn-focus-box-shadow: none;
+  box-shadow: none;
+}
+
+/* One example (li): Grid with named areas. On mobile one column in DOM order (text, form, yellow button);
+   from 992px the text and the button share the right column and the form spans both rows on the left.
+   Only the token values change at 992px (--example-grid-columns, --example-grid-rows, --example-grid-areas). */
+.merhav-example {
+  display: grid;
+  grid-template-columns: var(--example-grid-columns);
+  grid-template-rows: var(--example-grid-rows);
+  grid-template-areas: var(--example-grid-areas);
+  gap: var(--example-grid-gap);
+  align-items: start;
+}
+
+.merhav-example-text {
+  grid-area: text;
+}
+
+/* The form column: starts lower on desktop, so the form is about level with the title (--example-form-offset) */
+.merhav-example-form {
+  grid-area: form;
+  margin-top: var(--example-form-offset);
+}
+
+/* The yellow button after the reveal: its own width, not the column's */
+.merhav-example-next {
+  grid-area: next;
+  justify-self: start;
+}
+
+/* Examples intro illustration (merhav-art-wrap): its own max width */
+.merhav-examples-art {
+  --art-max-width: var(--examples-art-max-width);
+}
+
+/* Guide sentence before the reveal: bold text only - no background and no arrow (final fixes round, 12.12.2026) */
+.merhav-example-guide {
+  font-weight: var(--fw-bold);
+}
+
+/* The light-blue rule surface in the text column: the inner padding stays, and the surface
+   reaches out by the same amount (negative margin-inline), so its text starts on the same line as the text above.
+   --example-surface-bleed is smaller than the container's side padding, so nothing overflows at 320px. */
+.merhav-example-surface {
+  padding-inline: var(--example-surface-bleed);
+  margin-inline: calc(-1 * var(--example-surface-bleed));
+}
+
+/* Yellow secondary button after the reveal ("גללו למטה..."): accent background, black text, same in every state */
+.merhav-btn-accent {
+  --bs-btn-color: var(--color-text);
+  --bs-btn-bg: var(--color-accent);
+  --bs-btn-border-color: var(--color-accent);
+  --bs-btn-hover-color: var(--color-text);
+  --bs-btn-hover-bg: var(--color-accent);
+  --bs-btn-hover-border-color: var(--color-accent);
+  --bs-btn-active-color: var(--color-text);
+  --bs-btn-active-bg: var(--color-accent);
+  --bs-btn-active-border-color: var(--color-accent);
+}
+
+/* Labeled mark next to a wrong value: ✗ in a red circle with a white symbol, then the visible "(שגוי)"
+   (display and gap from .choice-mark) */
+.choice-mark-labeled {
+  flex-shrink: 0;
+  align-items: center;
+}
+
+.choice-mark-labeled .choice-mark-symbol {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--example-mark-size);
+  height: var(--example-mark-size);
+  border-radius: var(--radius-round);
+  background-color: var(--color-wrong);
+  color: var(--color-text-on-primary);
+}
+
+/* --- Practice progress meter & shared stage (Sections 4 & 5, Rule 23) ------- */
+
+/* Shared wrapper for Sections 4 and 5: establishes positioning context for continuous progress meter */
+.practice-stage {
+  position: relative;
+}
+
+/* Continuous absolute track spanning Sections 4 and 5 (Rule 23) */
+.practice-meter-track {
+  position: absolute;
+  inset-block: 0;
+  inset-inline: 0;
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* Left slot aligned with container gutter, containing the sticky progress meter */
+.practice-meter-slot {
+  width: var(--practice-meter-track-width);
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  pointer-events: auto;
+}
+
+/* Mobile meter rows keep their space when the shared meter is in another section */
+#practice-meter-mobile-slot,
+#check-meter-slot {
+  min-height: var(--btn-min-height);
+}
+
+/* Reserves space on the left so Section 4 & 5 content does not collide with the sticky meter */
+.practice-stage-content {
+  padding-inline-end: var(--practice-meter-track-width);
+}
+
+/* Desktop: one continuous right-hand track for both sections; mobile keeps its existing reserved side */
+@media only screen and (min-width: 992px) {
+  .practice-stage > section .practice-stage-content {
+    padding-inline-start: var(--practice-meter-track-width);
+    padding-inline-end: 0;
+  }
+}
+
+/* --- Section 4 - Evaluation questions & feedback (Rules 5, 7) ----------- */
+
+/* Activated only for question 1 from 992px; the form shares its top edge with the heading */
+#check.merhav-check-q1 {
+  padding-block-start: var(--form-padding-top);
+}
+
+.merhav-check-q1 .practice-stage-content {
+  grid-template-columns: var(--form-doc-column-width) var(--form-doc-column-width);
+  grid-template-rows: var(--check-q1-grid-rows);
+  grid-template-areas: var(--check-q1-grid-areas);
+}
+
+.merhav-check-q1 #check-intro-row,
+.merhav-check-q1 #check-intro-text,
+.merhav-check-q1 #check-standard-layout {
+  display: var(--check-q1-wrapper-display);
+}
+
+/* The opening illustration reuses the Hero asset and size token without Hero decoration */
+.merhav-check-intro-art {
+  --art-max-width: var(--hero-art-max-width);
+}
+
+/* Feedback after "בדיקה" in all comprehension questions, both tracks (Rule 7; final fixes round, 12.12.2026).
+   One color variable per result, shared by the choice tiles and the sequence steps (no duplicated colors).
+   Text remains black (--color-correct is 2.9:1 against white, but black on it is about 7:1); ✓ / ✗ from main.js. */
+.choice-correct {
+  --choice-feedback-color: var(--color-correct);
+}
+
+.choice-wrong {
+  --choice-feedback-color: var(--color-wrong);
+}
+
+/* Every marked tile: the frame takes the feedback color and doubles in width (inset shadow).
+   A correct option that was not chosen keeps only this green frame, without a fill */
+.merhav-choice.choice-correct,
+.merhav-choice.choice-wrong {
+  border-color: var(--choice-feedback-color);
+  box-shadow: inset 0 0 0 var(--border-width) var(--choice-feedback-color);
+}
+
+/* A chosen tile (correct or wrong): the whole row is filled, like the sequence steps */
+/* A correct option that was not chosen: a thicker green frame (1px border + inset shadow = --feedback-border-width),
+   no fill; its mark reads "(זו התשובה הנכונה)" (main.js, displayFeedback) */
+.merhav-choice.choice-correct:not(:has(:checked)) {
+  box-shadow: inset 0 0 0 var(--choice-missed-border-width) var(--choice-feedback-color);
+}
+
+.merhav-choice:is(.choice-correct, .choice-wrong):has(:checked) {
+  background-color: var(--choice-feedback-color);
+}
+
+/* Sequence step (Bootstrap button, question 2 for new employees): full fill through --bs-btn-* */
+.merhav-step:is(.choice-correct, .choice-wrong) {
+  --bs-btn-bg: var(--choice-feedback-color);
+  --bs-btn-border-color: var(--choice-feedback-color);
+}
+
+/* Visible ✓ / ✗ next to a marked option, field or step, always with the visible "(נכון)" / "(שגוי)"
+   (WCAG 1.4.1, Rule 5). Symbol and text stay together on one line */
+.choice-mark {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--icon-gap-tight);
+  color: var(--color-text);
+  font-weight: var(--fw-bold);
+  white-space: nowrap;
+}
+
+/* "The correct order" diagram (question 2, new track; after a partial / wrong check): step cards in a column.
+   The down arrows between steps are pseudo-elements under the number circles (like the "למה לי?" chain),
+   so they are not read by screen readers. The number is a visible span; the ol's own numbering is off (list-unstyled). */
+.merhav-order {
+  display: flex;
+  flex-direction: column;
+  gap: var(--order-step-gap);
+}
+
+/* One step: white card with the number circle at the start (right) and the bold step name */
+.merhav-order-step {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--choice-gap);
+  padding: var(--choice-padding-y) var(--choice-padding-x);
+  background-color: var(--color-bg);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+}
+
+/* Down arrow from the previous step: the line (::before) ends at the arrowhead (::after) on top of this step,
+   both centered under the number circle */
+.merhav-order-step+.merhav-order-step::before {
+  content: "";
+  position: absolute;
+  bottom: calc(100% + var(--chain-arrow-length));
+  inset-inline-start: calc(var(--choice-padding-x) + (var(--num-size, var(--btn-min-height)) - var(--chain-line-width)) / 2);
+  width: var(--chain-line-width);
+  height: calc(var(--order-step-gap) - var(--chain-arrow-length));
+  background-color: var(--color-primary);
+}
+
+.merhav-order-step+.merhav-order-step::after {
+  content: "";
+  position: absolute;
+  bottom: 100%;
+  inset-inline-start: calc(var(--choice-padding-x) + var(--num-size, var(--btn-min-height)) / 2 - var(--chain-arrow-size));
+  border-inline: var(--chain-arrow-size) solid transparent;
+  border-top: var(--chain-arrow-length) solid var(--color-primary);
+}
+
+/* Number circle: primary background, white bold heading-font number.
+   Size: --num-size (local variable), --btn-min-height by default; smaller in the list of parts in section 3 */
+.merhav-order-num {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: var(--num-size, var(--btn-min-height));
+  height: var(--num-size, var(--btn-min-height));
+  border-radius: var(--radius-round);
+  background-color: var(--color-primary);
+  color: var(--color-text-on-primary);
+  font-family: var(--font-heading);
+  font-weight: var(--fw-bold);
+}
+
+/* Section 4 - keyboard ordering: fixed slots, Bootstrap buttons and scoped diagram appearance */
+.merhav-sequence {
+  --num-size: var(--order-position-size);
+}
+
+.merhav-step {
+  --bs-btn-color: var(--color-text);
+  --bs-btn-bg: var(--color-bg);
+  --bs-btn-border-color: var(--color-input-border);
+  --bs-btn-border-radius: var(--radius-sm);
+  --bs-btn-padding-y: var(--choice-padding-y);
+  --bs-btn-padding-x: var(--choice-padding-x);
+  --bs-btn-hover-color: var(--bs-btn-color);
+  --bs-btn-hover-bg: var(--bs-btn-bg);
+  --bs-btn-hover-border-color: var(--bs-btn-border-color);
+  --bs-btn-active-color: var(--bs-btn-color);
+  --bs-btn-active-bg: var(--bs-btn-bg);
+  --bs-btn-active-border-color: var(--bs-btn-border-color);
+  --bs-btn-disabled-color: var(--bs-btn-color);
+  --bs-btn-disabled-bg: var(--bs-btn-bg);
+  --bs-btn-disabled-border-color: var(--bs-btn-border-color);
+  --bs-btn-focus-box-shadow: var(--shadow-card);
+  display: flex;
+  align-items: center;
+  gap: var(--choice-gap);
+  min-width: 0;
+  text-align: start;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  box-shadow: var(--shadow-card);
+  cursor: var(--cursor-order-ready);
+  touch-action: none;
+  user-select: none;
+}
+
+.merhav-step.is-lifted {
+  --bs-btn-border-color: var(--color-primary);
+  --bs-btn-focus-box-shadow: var(--shadow-raised);
+  box-shadow: inset 0 0 0 var(--border-width) var(--color-primary), var(--shadow-raised);
+  transform: rotate(var(--order-drag-rotate));
+}
+
+.merhav-order-drag-label {
+  display: none;
+  color: var(--color-primary);
+}
+
+.merhav-step.is-lifted .merhav-order-drag-label {
+  display: inline;
+}
+
+.merhav-step:disabled .merhav-order-handle,
+.merhav-step:disabled .merhav-order-drag-label {
+  display: none;
+}
+
+.merhav-step [data-sequence-text] {
+  min-width: 0;
+}
+
+.merhav-order-handle {
+  display: inline-flex;
+  width: var(--btn-icon-size);
+  height: var(--btn-icon-size);
+  flex-shrink: 0;
+}
+
+.merhav-order-handle-icon {
+  width: var(--btn-icon-size);
+  height: var(--btn-icon-size);
+}
+
+/* Capture belongs to the stable list container, so the cursor also applies outside the moving card */
+html.merhav-order-pointer-dragging,
+html.merhav-order-pointer-dragging * {
+  cursor: var(--cursor-order-active) !important;
+}
+
+.merhav-step:disabled,
+.merhav-step:disabled * {
+  cursor: var(--cursor-order-locked);
+}
+
+/* Sequence-only grid: natural card heights; the shared meter never contributes to track sizing */
+#check.merhav-check-order {
+  padding-block-start: var(--why-padding-top);
+}
+
+.merhav-check-order-layout {
+  display: grid;
+  grid-template-columns: var(--check-order-grid-columns);
+  grid-template-rows: var(--check-order-grid-rows);
+  grid-template-areas: var(--check-order-grid-areas);
+  align-items: stretch;
+  overflow-anchor: none;
+}
+
+/* Section 4, both tracks: the meter is horizontal in its own row on mobile, so no side space is reserved */
+#check .practice-stage-content {
+  padding-inline-end: 0;
+}
+
+#check-order-meter-slot {
+  grid-area: meter;
+  min-height: 0;
+  min-width: 0;
+}
+
+.merhav-check-order #check-heading,
+.merhav-check-q1 #check-heading {
+  grid-area: heading;
+  margin: 0;
+  min-width: 0;
+}
+
+.merhav-check-order #card-q2,
+.merhav-check-q1 #check-questions-column {
+  grid-area: question;
+  min-width: 0;
+}
+
+.merhav-check-order #practice-continue {
+  grid-area: next;
+  min-width: 0;
+}
+
+/* Step card: the mark and its visible text together at the end (left) of the row */
+.merhav-step .choice-mark {
+  flex-shrink: 0;
+  margin-inline-start: auto;
+}
+
+.merhav-check-order #correct-order {
+  --num-size: var(--order-position-size);
+  border: var(--order-frame-width) solid var(--color-order-frame);
+  grid-area: diagram;
+  min-width: 0;
+}
+
+.merhav-check-order .merhav-order-step {
+  border: var(--border-width) solid var(--color-order-frame);
+  box-shadow: none;
+}
+
+/* Feedback alert container (Rules 5 & 7: colored border, text is always --color-text) */
+.feedback-alert {
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  /* Thicker frame on every feedback alert (final fixes round, 12.12.2026) */
+  border: var(--feedback-border-width) solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: var(--space-card-padding);
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  font-weight: var(--fw-semibold);
+}
+
+/* Correct feedback state: green border */
+.feedback-alert-correct {
+  border-color: var(--color-correct);
+}
+
+/* Partial and wrong feedback states: red border */
+.feedback-alert-partial,
+.feedback-alert-wrong {
+  border-color: var(--color-wrong);
+}
+
+/* Empty selection feedback state: neutral border */
+.feedback-alert-empty {
+  border-color: var(--color-border);
+}
+
+/* Enlarged alert after purchasing approves (main.js, showFinishButton): more padding only;
+   the "סיימתי!" button sits at its bottom */
+.feedback-alert-lg {
+  padding: var(--feedback-alert-lg-padding);
+}
+
+/* --- Section 5 - Practice: intro illustration ---------------------------- */
+
+/* Illustration size (merhav-art-wrap): limited max height (~200px desktop, ~160px mobile) and max width */
+.practice {
+  --art-max-width: var(--practice-art-max-width);
+}
+
+.practice .merhav-art {
+  max-height: var(--practice-art-max-height);
+  width: auto;
+}
+
+/* --- Section 5 - Practice: manager email card ---------------------------- */
+
+/* Email header (icon tile, from, subject) separated from the body by a thin line, like an email client */
+.practice-email-header {
+  border-bottom: var(--border-width) solid var(--color-border);
+  padding-bottom: var(--highlight-sm-padding);
+  margin-bottom: var(--highlight-sm-padding);
+}
+
+/* --- Section 6 - Finish (end screen: like the hero, Rules 14, 16, 19) ---- */
+
+.finish {
+  /* No horizontal scroll from the dots (Rule 19) */
+  overflow-x: clip;
+  /* Stamp size (merhav-art-wrap) */
+  --art-max-width: var(--finish-stamp-size);
+}
+
+/* Dot positions in % of the stamp, so they scale with it (Rule 19). Dot 3 is desktop only (HTML).
+   No yellow dot: the stamp itself is yellow. */
+.finish-dot-1 {
+  left: 2%;
+  top: 18%;
+  width: var(--shape-dot-md);
+  height: var(--shape-dot-md);
+  background-color: var(--color-shape-strong);
+}
+
+.finish-dot-2 {
+  left: 98%;
+  top: 78%;
+  width: var(--shape-dot-sm);
+  height: var(--shape-dot-sm);
+  background-color: var(--color-shape-2);
+}
+
+.finish-dot-3 {
+  left: 92%;
+  top: 4%;
+  width: var(--shape-dot-sm);
+  height: var(--shape-dot-sm);
+  background-color: var(--color-shape-3);
+}
+
+/* Confetti in section 6 after "סיימתי!" (main.js, launchConfetti). Decorative (aria-hidden), no clicks, inside the
+   section only (overflow hidden, so no horizontal scroll). main.js sets only random fractions per piece:
+   --confetti-x (start position) and --confetti-delay-factor (0-1 of --confetti-max-delay). Colors from role tokens. */
+.merhav-confetti {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.merhav-confetti-piece {
+  position: absolute;
+  top: calc(-1 * var(--confetti-piece-height));
+  inset-inline-start: var(--confetti-x);
+  width: var(--confetti-piece-width);
+  height: var(--confetti-piece-height);
+  background-color: var(--color-accent);
+  animation: merhav-confetti-fall var(--confetti-duration) ease-in calc(var(--confetti-delay-factor) * var(--confetti-max-delay)) forwards;
+}
+
+.merhav-confetti-piece:nth-child(4n + 2) {
+  background-color: var(--color-primary);
+}
+
+.merhav-confetti-piece:nth-child(4n + 3) {
+  background-color: var(--color-correct);
+}
+
+.merhav-confetti-piece:nth-child(4n + 4) {
+  background-color: var(--color-wrong);
+}
+
+/* One fall from above the section to below its bottom edge, spinning */
+@keyframes merhav-confetti-fall {
+  to {
+    top: 100%;
+    transform: rotate(var(--confetti-spin));
+  }
+}
+
+/* No confetti under prefers-reduced-motion (main.js does not create it either - double protection) */
+@media (prefers-reduced-motion: reduce) {
+  .merhav-confetti {
+    display: none;
+  }
+}

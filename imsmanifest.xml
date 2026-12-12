@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest identifier="merhavPurchaseRequestSCORM12" version="1.0"
+  xmlns="http://www.imsproject.org/xsd/imscp_rootv1p1p2"
+  xmlns:adlcp="http://www.adlnet.org/xsd/adlcp_rootv1p2"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="
+    http://www.imsproject.org/xsd/imscp_rootv1p1p2 imscp_rootv1p1p2.xsd
+    http://www.adlnet.org/xsd/adlcp_rootv1p2 adlcp_rootv1p2.xsd">
+
+  <!-- מידע כללי על הקורס -->
+  <metadata>
+    <schema>ADL SCORM</schema>
+    <schemaversion>1.2</schemaversion>
+  </metadata>
+
+  <!-- מבנה הקורס -->
+  <organizations default="org1">
+    <organization identifier="org1">
+      <title>מגישים בקשת רכש מלאה</title>
+      <item identifier="item1" identifierref="resource1" isvisible="true">
+        <title>מגישים בקשת רכש מלאה</title>
+      </item>
+    </organization>
+  </organizations>
+
+  <!-- משאבים -->
+  <resources>
+    <resource identifier="resource1"
+              type="webcontent"
+              adlcp:scormType="sco"
+              href="index.html">
+      <file href="index.html"/>
+      <file href="README.md"/>
+      <file href="css/bootstrap.rtl.min.css"/>
+      <file href="css/style.css"/>
+      <file href="js/bootstrap.bundle.js"/>
+      <file href="js/data.js"/>
+      <file href="js/SCORM_API_wrapper.js"/>
+      <file href="js/main.js"/>
+      <file href="images/logo-mark.svg"/>
+      <file href="images/hero-form.svg"/>
+      <file href="images/practice-start.svg"/>
+      <file href="images/examples-intro.svg"/>
+      <file href="images/finish-stamp.svg"/>
+    </resource>
+  </resources>
+
+</manifest>

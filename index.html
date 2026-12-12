@@ -1,0 +1,1293 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="יחידת למידה קצרה לעובדים ברשת המשרדים &quot;מרחב&quot;: איך מגישים בקשת רכש מלאה כבר בפעם הראשונה.">
+    <meta name="author" content="תמר יחיאלי ושחר פריד">
+    <meta name="keywords" content="רכש, בקשת רכש, ציוד משרדי, מרחב, יחידת למידה">
+    <!-- Browser UI color = --color-primary (HTML cannot read CSS variables) -->
+    <meta name="theme-color" content="#0163FD">
+
+    <title>מגישים בקשת רכש מלאה | מרחב</title>
+    <link rel="icon" href="images/logo-mark.svg" type="image/svg+xml">
+
+    <!-- 1. Bootstrap (local, untouched) -->
+    <link rel="stylesheet" href="css/bootstrap.rtl.min.css">
+
+    <!-- 2. Google Fonts: Rubik (headings), Assistant (body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Rubik:wght@400;600;700&display=swap">
+
+    <!-- 3. Our styles (last, so they override Bootstrap) -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- ===== Icon sprite: line icons generated with AI (Claude Code) (24x24, stroke only). Each icon is defined once and shown with
+         <svg class="merhav-icon"><use href="#icon-..."></use></svg>; stroke and color come from .merhav-icon ===== -->
+    <svg class="d-none" aria-hidden="true" focusable="false">
+        <symbol id="icon-arrow-down" viewBox="0 0 24 24">
+            <path d="M12 4v15M6 13l6 6 6-6" />
+        </symbol>
+        <symbol id="icon-clock" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 7v5l3.5 2" />
+        </symbol>
+        <symbol id="icon-return" viewBox="0 0 24 24">
+            <path d="M9 14 4 9l5-5M4 9h11a5 5 0 0 1 0 10h-3" />
+        </symbol>
+        <symbol id="icon-person" viewBox="0 0 24 24">
+            <circle cx="12" cy="8" r="4" />
+            <path d="M4 21a8 8 0 0 1 16 0" />
+        </symbol>
+        <symbol id="icon-person-check" viewBox="0 0 24 24">
+            <circle cx="10" cy="8" r="4" />
+            <path d="M3 21a7 7 0 0 1 14 0M16 11l2 2 4-4" />
+        </symbol>
+        <symbol id="icon-box" viewBox="0 0 24 24">
+            <path d="M12 3 4 7.5v9L12 21l8-4.5v-9L12 3zM4 7.5l8 4.5 8-4.5M12 12v9" />
+        </symbol>
+        <symbol id="icon-check" viewBox="0 0 24 24">
+            <path d="M5 12.5 10 17.5 19 7" />
+        </symbol>
+        <symbol id="icon-exclamation" viewBox="0 0 24 24">
+            <path d="M12 5v9M12 19h.01" />
+        </symbol>
+        <symbol id="icon-file" viewBox="0 0 24 24">
+            <path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6" />
+        </symbol>
+        <symbol id="icon-chat" viewBox="0 0 24 24">
+            <path d="M4 5h16v11H10l-6 4V5zM9 10.5h6" />
+        </symbol>
+        <symbol id="icon-mail" viewBox="0 0 24 24">
+            <path d="M3 6h18v12H3zM3 6l9 7 9-7" />
+        </symbol>
+    </svg>
+
+    <!-- ===== Header: main navigation + hero (section 0) ===== -->
+    <header>
+
+        <!-- Main navbar: fixed to the top, collapses on mobile -->
+        <nav class="navbar navbar-expand-lg fixed-top border-bottom" aria-label="ניווט ראשי">
+            <div class="container px-4">
+
+                <!-- Skip link: visible only on keyboard focus -->
+                <a class="visually-hidden-focusable" href="#main-content">דילוג לתוכן</a>
+
+                <!-- Logo: icon + name; the link's aria-label gives the full name -->
+                <a class="navbar-brand merhav-logo" href="#top" aria-label="מרחב – לתחילת היחידה">
+                    <img class="merhav-logo-icon" src="images/logo-mark.svg" alt="">
+                    <span>מרחב</span>
+                </a>
+
+                <!-- Mobile menu toggle -->
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbarMenu"
+                    aria-controls="mainNavbarMenu" aria-expanded="false" aria-label="תפריט ניווט">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Navigation links: all locked in HTML until the track is chosen (#why and the track's sections)
+                     or the previous step is done (#check, #practice); main.js unlocks them (unlockNavLinks).
+                     A link to a track's section (unitData.trackChoice.tracks[].sections) is shown only in that track
+                     (updateTrackNavVisibility): before the choice only the shared links are shown -->
+                <div class="collapse navbar-collapse" id="mainNavbarMenu">
+                    <ul class="navbar-nav">
+                        <li class="nav-item"><a class="nav-link nav-link-locked" href="#why" aria-disabled="true">למה לי?</a></li>
+                        <li class="nav-item"><a class="nav-link nav-link-locked" href="#overview" aria-disabled="true">בקשה מלאה</a></li>
+                        <li class="nav-item"><a class="nav-link nav-link-locked" href="#form" aria-disabled="true">מבנה הטופס</a></li>
+                        <li class="nav-item"><a class="nav-link nav-link-locked" href="#examples" aria-disabled="true">דוגמאות</a></li>
+                        <li class="nav-item"><a class="nav-link nav-link-locked" href="#check" aria-disabled="true">בדיקת בקשה</a></li>
+                        <li class="nav-item"><a class="nav-link nav-link-locked" href="#practice" aria-disabled="true">עכשיו תורכם</a></li>
+                        <!-- ScrollSpy markers for sections without a visible menu item (hero, finish, footer):
+                             never shown, not focusable, not read by screen readers. -->
+                        <li class="nav-item" hidden><a class="nav-link" href="#top" hidden>פתיח</a></li>
+                        <li class="nav-item" hidden><a class="nav-link" href="#finish" hidden>סיום</a></li>
+                        <li class="nav-item" hidden><a class="nav-link" href="#site-footer" hidden>פוטר</a></li>
+                    </ul>
+                </div>
+
+            </div>
+        </nav>
+
+        <!-- LMS notice (outside the LMS / review mode): above the hero, below the fixed navbar (body padding-top).
+             Hidden until main.js (showLmsNotice) fills the text from unitData.ui.lmsNotices -->
+        <div class="container px-4 pt-3" id="lms-notice" hidden>
+            <div class="alert alert-warning lms-notice mb-0" id="lms-notice-text" role="status"></div>
+        </div>
+
+        <!-- Section 0: hero -->
+        <section id="top" class="hero" aria-labelledby="top-heading">
+            <div class="container px-4">
+                <div class="row g-4 align-items-center">
+                    <!-- Text column: wider than the image, so the h1 fits on one line on desktop -->
+                    <div class="col-lg-7">
+                        <!-- Greeting: texts from unitData.trackChoice (main.js, initTrackChoice);
+                             learnerName gets " " + first name from the LMS (displayLearnerName), or stays empty -->
+                        <p id="helloUser"><span id="greeting-start"></span><span id="learnerName"></span><span id="greeting-end"></span></p>
+
+                        <!-- The underlined word is wrapped in a span; screen readers still read the heading as one phrase.
+                             tabindex="-1": focus moves here after "המשך" (confirmTrack) -->
+                        <h1 id="top-heading" tabindex="-1">מגישים בקשת <span class="merhav-underline">רכש</span></h1>
+
+                        <!-- Track choice (before "המשך"): texts from unitData.trackChoice. Hidden after "המשך" (applyTrack).
+                             hidden only on wrappers without a d-* class (Bootstrap d-* uses !important) -->
+                        <div id="track-choice">
+                            <p id="track-instruction"></p>
+                            <!-- Each tile: the track name (initTrackChoice) and its description (selectTrack, shown only in
+                                 the selected tile). Name above the description on mobile, beside it from 992px.
+                                 The description is aria-hidden, so the button's accessible name stays the track name -->
+                            <div class="d-flex gap-3 merhav-track-tiles" role="group" aria-labelledby="track-instruction">
+                                <button type="button" class="btn merhav-track-tile flex-column flex-lg-row gap-lg-3 px-3 px-lg-4"
+                                    data-track="new" aria-pressed="false">
+                                    <span class="merhav-track-tile-name"></span>
+                                    <span class="merhav-track-tile-desc lh-sm" aria-hidden="true" hidden></span>
+                                </button>
+                                <button type="button" class="btn merhav-track-tile flex-column flex-lg-row gap-lg-3 px-3 px-lg-4"
+                                    data-track="veteran" aria-pressed="false">
+                                    <span class="merhav-track-tile-name"></span>
+                                    <span class="merhav-track-tile-desc lh-sm" aria-hidden="true" hidden></span>
+                                </button>
+                            </div>
+                            <!-- The sentence about the chosen track (selectTrack): announced here, shown inside the tile (V2).
+                                 In the page from load, so the aria-live region exists before the change -->
+                            <p class="visually-hidden" id="track-description" aria-live="polite"></p>
+                            <!-- "המשך" and its note: not on the screen before a choice (V2, O3); selectTrack removes hidden.
+                                 hidden is on a wrapper without a d-* class; d-grid stays on the inner element.
+                                 The note is above the button; the button is a raised hero action (hero-cta, Rule 30) -->
+                            <div id="track-continue" hidden>
+                                <p class="small fw-bold mt-4 mb-3" id="track-continue-note"></p>
+                                <div class="d-grid d-sm-block">
+                                    <button type="button" class="btn btn-primary fw-bold px-5 hero-cta hero-continue"
+                                        id="track-continue-btn" aria-describedby="track-continue-note"></button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Hero by track (after "המשך", applyTrack): the paragraph is filled from unitData.trackChoice.tracks -->
+                        <div id="track-hero" hidden>
+                            <p class="merhav-eyebrow mb-2">יחידת לימוד קצרה · כ-10 דקות</p>
+                            <p id="hero-track-text"></p>
+                            <!-- Secondary button (Rule 25): prominent, large, bold; the only element with --shadow-raised (Rule 30).
+                                 Full width below 576px (d-grid on the wrapper) -->
+                            <div class="d-grid d-sm-block">
+                                <a class="btn btn-lg btn-secondary fw-bold hero-cta my-3" href="#why">
+                                    מתחילים
+                                    <svg class="merhav-icon btn-icon" aria-hidden="true" focusable="false">
+                                        <use href="#icon-arrow-down"></use>
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+
+                    </div>
+                    <!-- Illustration column (left in RTL, below the text on mobile). Decorative: the text says it all -->
+                    <div class="col-lg-5">
+                        <div class="merhav-art-wrap">
+                            <img class="merhav-art" src="images/hero-form.svg" alt="" width="560" height="500">
+                            <!-- Decorative dots (Rule 14): 5 on desktop, 3 on mobile -->
+                            <span class="merhav-dot hero-dot-1" aria-hidden="true"></span>
+                            <span class="merhav-dot hero-dot-2" aria-hidden="true"></span>
+                            <span class="merhav-dot hero-dot-3" aria-hidden="true"></span>
+                            <span class="merhav-dot hero-dot-4 d-none d-lg-block" aria-hidden="true"></span>
+                            <span class="merhav-dot hero-dot-5 d-none d-lg-block" aria-hidden="true"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </header>
+
+    <!-- id + tabindex="-1" let the skip link move keyboard focus here -->
+    <main id="main-content" tabindex="-1">
+
+        <!-- ===== Section 1: why (perception) ===== -->
+        <section id="why" class="merhav-band" aria-labelledby="why-heading" hidden>
+            <div class="container px-4">
+                <!-- V2: one column at all widths, and the DOM order is the visual order: text ← diagram ← button.
+                     Tab does not change: the diagram has no focusable components. -->
+                <div class="row g-4">
+                    <!-- Heading and the highlighted surface with both sentences (Rule 28; V2) -->
+                    <div class="col-12">
+                        <h2 id="why-heading">למה לי?</h2>
+                        <!-- Highlighted surface: full width below 992px, at most --why-highlight-max-width from 992px -->
+                        <div class="merhav-highlight merhav-why-highlight">
+                            <p class="mb-0"><strong>בקשה מלאה היא בקשה שמגיעה מהר יותר.</strong></p>
+                            <p class="mb-0">הפרטים שממלאים בטופס עוזרים למנהל הסניף לקבל החלטה ולרכז הרכש לדעת מה להזמין.</p>
+                        </div>
+                    </div>
+                    <!-- Flowchart diagram: ordered list of steps with CSS drawn connectors -->
+                    <div class="col-12">
+                        <div class="chain-flow position-relative">
+                            <!-- Screen reader text: accessible sequential overview of the request flow -->
+                            <p class="visually-hidden">תרשים תהליך הבקשה: המבקש מגיש את הבקשה ושולח אותה לאישור מנהל הסניף. לאחר האישור, הבקשה מועברת לרכז הרכש, שבודק אם חסרים פרטים. אם לא חסרים פרטים (בקשה מלאה) – הבקשה מטופלת ברכש תוך 3 ימי עבודה. אם חסרים פרטים (בקשה חסרה) – הבקשה חוזרת למבקש להשלמה.</p>
+
+                            <!-- Semantic ordered list for screen readers; visual lines and arrows are hidden -->
+                            <ol class="list-unstyled mb-0" aria-label="שלבי תהליך הבקשה">
+                                <!-- Step 1: Requester pill on main spine -->
+                                <li class="chain-step-center">
+                                    <div class="chain-pill">
+                                        <span class="merhav-icon-tile merhav-tone-primary" aria-hidden="true">
+                                            <svg class="merhav-icon" aria-hidden="true" focusable="false">
+                                                <use href="#icon-person"></use>
+                                            </svg>
+                                        </span>
+                                        <span class="fw-bold">מבקש</span>
+                                    </div>
+                                </li>
+
+                                <!-- Step 2: Detour to branch manager (branch to the left of the center spine) -->
+                                <li class="chain-detour-stage">
+                                    <!-- Center vertical spine line with downward arrow -->
+                                    <span class="chain-detour-spine" aria-hidden="true"></span>
+                                    <!-- Branch extending left from spine to branch manager pill -->
+                                    <div class="chain-detour-branch">
+                                        <!-- Two horizontal connector arrows connecting spine and pill side -->
+                                        <div class="chain-detour-connectors" aria-hidden="true">
+                                            <!-- Top arrow: leaves spine, arrow points to pill -->
+                                            <div class="chain-detour-arrow chain-detour-arrow-to">
+                                                <span class="chain-detour-label lh-1">לאישור</span>
+                                                <span class="chain-detour-line"></span>
+                                            </div>
+                                            <!-- Bottom arrow: leaves pill, arrow points to spine -->
+                                            <div class="chain-detour-arrow chain-detour-arrow-back">
+                                                <span class="chain-detour-label lh-1">מאושר</span>
+                                                <span class="chain-detour-line"></span>
+                                            </div>
+                                        </div>
+                                        <!-- Branch manager pill -->
+                                        <div class="chain-pill chain-pill-manager">
+                                            <span class="merhav-icon-tile merhav-tone-primary" aria-hidden="true">
+                                                <svg class="merhav-icon" aria-hidden="true" focusable="false">
+                                                    <use href="#icon-person-check"></use>
+                                                </svg>
+                                            </span>
+                                            <span class="fw-bold">מנהל סניף</span>
+                                        </div>
+                                    </div>
+                                </li>
+
+                                <!-- Step 3: Purchasing coordinator pill on main spine -->
+                                <li class="chain-step-center">
+                                    <div class="chain-pill">
+                                        <span class="merhav-icon-tile merhav-tone-primary" aria-hidden="true">
+                                            <svg class="merhav-icon" aria-hidden="true" focusable="false">
+                                                <use href="#icon-box"></use>
+                                            </svg>
+                                        </span>
+                                        <span class="fw-bold">רכז רכש</span>
+                                    </div>
+                                </li>
+
+                                <!-- Vertical connector line between coordinator and decision badge -->
+                                <li class="chain-connector-v" aria-hidden="true"></li>
+
+                                <!-- Step 4: Decision badge -->
+                                <li class="chain-step-center">
+                                    <div class="chain-badge-check fw-bold">חסרים פרטים?</div>
+                                </li>
+
+                                <!-- Step 5: Decision fork and outcome cards -->
+                                <li class="chain-step-outcomes">
+                                    <!-- Fork connector track; labels 'לא' and 'כן' below the bar, beside the drops -->
+                                    <div class="chain-fork-track" aria-hidden="true">
+                                        <div class="chain-fork-stem"></div>
+                                        <div class="chain-fork-bar"></div>
+                                        <div class="chain-fork-drop chain-fork-drop-right">
+                                            <span class="chain-fork-label lh-1">לא</span>
+                                        </div>
+                                        <div class="chain-fork-drop chain-fork-drop-left">
+                                            <span class="chain-fork-label lh-1">כן</span>
+                                        </div>
+                                    </div>
+
+                                    <!-- Two outcome cards side by side -->
+                                    <div class="chain-cards-row">
+                                        <!-- Full request card (right branch in RTL) -->
+                                        <div class="chain-card chain-card-full">
+                                            <span class="merhav-icon-tile merhav-tone-primary mb-2 mb-sm-3 mb-lg-0" aria-hidden="true">
+                                                <svg class="merhav-icon" aria-hidden="true" focusable="false">
+                                                    <use href="#icon-clock"></use>
+                                                </svg>
+                                            </span>
+                                            <h3 class="chain-card-title mb-1">בקשה מלאה</h3>
+                                            <p class="chain-card-desc mb-0">מטופלת ברכש תוך 3 ימי עבודה.</p>
+                                        </div>
+
+                                        <!-- Missing request card (left branch in RTL) -->
+                                        <div class="chain-card chain-card-missing">
+                                            <span class="merhav-icon-tile merhav-tone-accent mb-2 mb-sm-3 mb-lg-0" aria-hidden="true">
+                                                <svg class="merhav-icon" aria-hidden="true" focusable="false">
+                                                    <use href="#icon-return"></use>
+                                                </svg>
+                                            </span>
+                                            <h3 class="chain-card-title mb-1">בקשה חסרה</h3>
+                                            <p class="chain-card-desc mb-0">חוזרת למבקש להשלמה.</p>
+                                        </div>
+                                    </div>
+                                </li>
+
+                                <!-- Dashed return line from "בקשה חסרה" back to "מבקש" (desktop only). Decoration: the
+                                     hidden summary above says it. Its two legs are drawn by the requester li and the cards row -->
+                                <li class="chain-return-track d-none d-lg-block" aria-hidden="true"></li>
+                            </ol>
+                        </div>
+                    </div>
+                    <!-- Secondary button link to the track's first section (Rule 25, without raised shadow per Rule 30).
+                         Same text in both tracks; applyTrack sets the href (#overview / #examples).
+                         After the diagram at every width (V2); full width below 576px, 52px high (merhav-why-cta) -->
+                    <div class="col-12 d-grid d-sm-block">
+                        <a class="btn btn-secondary merhav-why-cta" id="why-continue-link" href="#overview">ומה הופך בקשה למלאה? גללו מטה ותגלו.
+                            <svg class="merhav-icon btn-icon" aria-hidden="true" focusable="false">
+                                <use href="#icon-arrow-down"></use>
+                            </svg></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== Section 2: overview (full request) ===== -->
+        <section id="overview" aria-labelledby="overview-heading" hidden>
+            <div class="container px-4">
+                <!-- Instruction: full-width row on top -->
+                <div class="row g-4 mb-4">
+                    <div class="col-12">
+                        <h2 id="overview-heading">מה הופך בקשה למלאה?</h2>
+                        <p class="mb-0">כל בקשה לציוד משרדי ב"מרחב" מוגשת באותו טופס.</p>
+                    </div>
+                </div>
+                <!-- 4 cards in one row on desktop (4 columns), 2 per row from 576px, 1 on mobile -->
+                <ul class="list-unstyled row g-3 mb-0">
+                    <li class="col-12 col-sm-6 col-lg-3">
+                        <div
+                            class="merhav-card merhav-card-lines merhav-tone-primary h-100 d-flex d-sm-block gap-3 align-items-start">
+                            <span class="merhav-icon-tile flex-shrink-0 mb-0 mb-sm-3"><svg class="merhav-icon"
+                                    aria-hidden="true" focusable="false">
+                                    <use href="#icon-person"></use>
+                                </svg></span>
+                            <div>
+                                <h3 class="h2">מי?</h3>
+                                <p class="mb-0">פרטי המבקש: שם, תפקיד וסניף</p>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="col-12 col-sm-6 col-lg-3">
+                        <div
+                            class="merhav-card merhav-card-lines merhav-tone-accent h-100 d-flex d-sm-block gap-3 align-items-start">
+                            <span class="merhav-icon-tile flex-shrink-0 mb-0 mb-sm-3"><svg class="merhav-icon"
+                                    aria-hidden="true" focusable="false">
+                                    <use href="#icon-chat"></use>
+                                </svg></span>
+                            <div>
+                                <h3 class="h2">למה?</h3>
+                                <p class="mb-0">הסבר הצורך: לאן ילך הציוד ולמה</p>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="col-12 col-sm-6 col-lg-3">
+                        <div
+                            class="merhav-card merhav-card-lines merhav-tone-primary h-100 d-flex d-sm-block gap-3 align-items-start">
+                            <span class="merhav-icon-tile flex-shrink-0 mb-0 mb-sm-3"><svg class="merhav-icon"
+                                    aria-hidden="true" focusable="false">
+                                    <use href="#icon-box"></use>
+                                </svg></span>
+                            <div>
+                                <h3 class="h2">מה וכמה?</h3>
+                                <p class="mb-0">פרטי הפריט: שם, מק"ט וכמות</p>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="col-12 col-sm-6 col-lg-3">
+                        <div
+                            class="merhav-card merhav-card-lines merhav-tone-accent h-100 d-flex d-sm-block gap-3 align-items-start">
+                            <span class="merhav-icon-tile flex-shrink-0 mb-0 mb-sm-3"><svg class="merhav-icon"
+                                    aria-hidden="true" focusable="false">
+                                    <use href="#icon-person-check"></use>
+                                </svg></span>
+                            <div>
+                                <h3 class="h2">מי מאשר?</h3>
+                                <p class="mb-0">מנהל הסניף, לפני שהבקשה עוברת לרכש</p>
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+                <!-- Yellow button to the form structure (replaces "עכשיו נכיר..."): the same structure as the "למה לי?" button –
+                     btn-secondary and merhav-why-cta, full width below 576px, a regular anchor to #form with no JS -->
+                <div class="d-grid d-sm-block mt-4">
+                    <a class="btn btn-secondary merhav-why-cta" href="#form">גללו מטה והכירו את מבנה הטופס
+                        <svg class="merhav-icon btn-icon" aria-hidden="true" focusable="false">
+                            <use href="#icon-arrow-down"></use>
+                        </svg></a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== Section 3: form structure (V3, spec-merhav.md "מבנה הטופס – עדכון V3") ===== -->
+        <section id="form" class="merhav-band" aria-labelledby="form-heading" hidden>
+            <div class="container px-4">
+                <!-- Grid (CSS .merhav-form-layout): h2, meter, explanation card, row of part buttons, hint, form document, "להמשך".
+                     From 992px: two equal halves - h2 above meter + card (and "להמשך" under the card) on the right,
+                     the form on the left from the top of the layout; the 1·2·3 "key" buttons on the form.
+                     Below 992px: one part at a time, no meter. Opening state: h2 -> card -> row of buttons -> hint (-> "להמשך" at 3/3).
+                     A part: h2 -> row of buttons -> the form with that part only -> card -> "להמשך".
+                     The order on screen comes from grid-template-areas; the DOM order does not change. -->
+                <div class="merhav-form-layout">
+
+                    <!-- The section name (aria-labelledby), outside the card and visible in every state.
+                         tabindex="-1" allows programmatic focus (navigateToSection fallback) -->
+                    <h2 id="form-heading" class="merhav-form-heading mb-0" tabindex="-1">מבנה הטופס</h2>
+
+                    <!-- Progress meter (sticky below the navbar) -->
+                    <div class="merhav-form-meter d-none d-lg-block">
+                        <div class="sticky-top below-navbar py-2 d-flex flex-column align-items-center">
+                            <div class="progress progress-vertical" role="progressbar"
+                                data-progress-meter="form-structure-progress" id="form-structure-progress"
+                                aria-label="התקדמות: 0 מתוך 3 חלקים" aria-valuenow="0" aria-valuemin="0"
+                                aria-valuemax="3">
+                                <div class="progress-bar" id="form-structure-progress-bar"></div>
+                            </div>
+                            <!-- Live counter text below vertical bar; aria-hidden because progressbar announces aria-valuenow and aria-label -->
+                            <small class="fw-semibold text-nowrap mt-1 progress-counter-text" id="form-structure-progress-text"
+                                aria-hidden="true">0/3</small>
+                        </div>
+                    </div>
+
+                    <!-- One explanation card for all states: the opening state, or the explanation of one part
+                         (filled by main.js from unitData.formParts) -->
+                    <div class="merhav-card merhav-card-lines merhav-tone-primary merhav-form-card vstack gap-2" id="form-card">
+                        <!-- Live region: the new content is announced; focus stays on the 1·2·3 button -->
+                        <div class="merhav-form-card-content" id="form-card-content" aria-live="polite">
+                            <!-- Opening state -->
+                            <div class="vstack gap-2" data-form-card-view="intro">
+                                <p class="mb-0">הטופס בנוי משלושה חלקים, וכל השדות בו חובה:</p>
+                                <!-- role="list": list-unstyled removes the list semantics in Safari/VoiceOver.
+                                     The three parts in one horizontal row (d-flex). flex-wrap works only when the row does not fit (very narrow screens), so there is no
+                                     horizontal scrolling; text-nowrap keeps each part (number + name) whole on its own row -->
+                                <ol class="list-unstyled d-flex flex-wrap column-gap-3 row-gap-2 mb-0 merhav-form-intro-steps" role="list">
+                                    <li class="d-flex align-items-center gap-2 text-nowrap"><span class="merhav-order-num"
+                                            aria-hidden="true">1</span>פרטי המבקש</li>
+                                    <li class="d-flex align-items-center gap-2 text-nowrap"><span class="merhav-order-num"
+                                            aria-hidden="true">2</span>פרטי הפריט</li>
+                                    <li class="d-flex align-items-center gap-2 text-nowrap"><span class="merhav-order-num"
+                                            aria-hidden="true">3</span>אישור מנהל סניף</li>
+                                </ol>
+                                <p class="mb-0">על גבי הטופס מסומנים שלושת החלקים.</p>
+                                <p class="fw-bold mb-0">לחצו על כל מספר כדי לראות אילו פרטים יש למלא באותו חלק ומה עושים
+                                    אם חסר פרט.</p>
+                            </div>
+                            <!-- One part (one structure for all 3 parts; data-form-card marks the places main.js fills) -->
+                            <div class="vstack gap-2" data-form-card-view="part" hidden>
+                                <!-- Visually hidden below 992px only (the row of buttons names the part);
+                                     stays the heading of the live region for screen readers -->
+                                <h3 class="fw-bold mb-0 merhav-visually-hidden-mobile" data-form-card="title"></h3>
+                                <p class="mb-0" data-form-card="body"></p>
+                                <p class="merhav-highlight merhav-highlight-sm mb-0"><strong>דוגמה:</strong> <span
+                                        data-form-card="example"></span></p>
+                                <!-- One paragraph: below 992px the label and the text run on one line;
+                                     from 992px the label is on its own line (d-lg-flex) -->
+                                <p class="mb-0"><span class="merhav-icon-label d-lg-flex mb-lg-1"><svg class="merhav-icon"
+                                            aria-hidden="true" focusable="false">
+                                            <use href="#icon-exclamation"></use>
+                                        </svg><strong>אם חסר פרט:</strong></span> <span data-form-card="missing"></span></p>
+                            </div>
+                        </div>
+                        <p class="merhav-form-card-note pt-2 mb-0" id="continue-note">אחרי שתפתחו את שלושתם, תוכלו להמשיך
+                            לשלב הבא.</p>
+                    </div>
+
+                    <!-- Below 992px: the row of part buttons, built by main.js (buildFormPartTabs) from the template below and
+                         unitData.formParts. The same function and state as the 1·2·3 "key" buttons (showFormPart) -->
+                    <div class="row row-cols-3 g-2 merhav-form-tabs d-lg-none" id="form-tabs" role="group"
+                        aria-label="חלקי הטופס"></div>
+                    <template id="form-tab-template">
+                        <div class="col">
+                            <button type="button" class="btn merhav-form-tab w-100 h-100" aria-expanded="false"
+                                aria-controls="form-card-content">
+                                <span class="merhav-form-tab-num" data-form-tab="number"></span>
+                                <span class="merhav-form-tab-name" data-form-tab="name"></span>
+                            </button>
+                        </div>
+                    </template>
+                    <!-- Below 992px, opening state only -->
+                    <p class="merhav-form-hint text-center mb-0 d-lg-none">בחרו חלק כדי להתחיל</p>
+
+                    <!-- The form as one document: header strip and the three parts in one container.
+                         Below 992px it is shown only while a part is open, with that part only -->
+                    <div class="merhav-card merhav-form-doc merhav-form-structure-doc merhav-form-compact" id="form-doc">
+                        <h3 class="merhav-form-doc-header"><svg class="merhav-icon merhav-form-doc-icon" aria-hidden="true"
+                                focusable="false">
+                                <use href="#icon-file"></use>
+                            </svg>טופס בקשת רכש</h3>
+                        <div class="merhav-form-doc-body d-flex flex-column">
+                            <!-- Each part: legend first, so it names the group; the 1·2·3 button is placed at its start by CSS.
+                                 data-form-part = the part's index in unitData.formParts.
+                                 The legend is visually hidden below 992px only (the row of buttons names the part).
+                                 Part 1: two fields per row up to 1199px (also on mobile); from 1200px three in a row, then the date (1/3)
+                                 and "הסבר הצורך" (2/3). Never four in a row (it clipped the date field, 11.12.2026) -->
+                            <fieldset class="merhav-form-part hotspot-part">
+                                <legend class="hotspot-legend fs-6 fw-bold mb-0 merhav-visually-hidden-mobile">1. פרטי המבקש</legend>
+                                <button type="button" class="btn btn-primary fw-bold hotspot-btn d-none d-lg-inline-flex" data-form-part="0"
+                                    aria-expanded="false" aria-controls="form-card-content"
+                                    aria-label="הצגת הסבר על חלק 1: פרטי המבקש">1</button>
+                                <div class="row hotspot-fields">
+                                    <div class="col-6 col-xl-4">
+                                        <label for="form-fullName" class="form-label">שם מלא</label>
+                                        <input type="text" class="form-control" id="form-fullName" disabled>
+                                    </div>
+                                    <div class="col-6 col-xl-4">
+                                        <label for="form-role" class="form-label">תפקיד</label>
+                                        <input type="text" class="form-control" id="form-role" disabled>
+                                    </div>
+                                    <div class="col-6 col-xl-4">
+                                        <label for="form-branch" class="form-label">סניף</label>
+                                        <select class="form-select" id="form-branch" disabled>
+                                            <option selected disabled>בחרו סניף...</option>
+                                            <option value="חיפה">חיפה</option>
+                                            <option value="אשדוד">אשדוד</option>
+                                            <option value="תל אביב">תל אביב</option>
+                                            <option value="ירושלים">ירושלים</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-6 col-xl-4">
+                                        <label for="form-requestDate" class="form-label">תאריך הבקשה</label>
+                                        <input type="date" class="form-control" id="form-requestDate" disabled>
+                                    </div>
+                                    <div class="col-12 col-xl-8">
+                                        <label for="form-need" class="form-label">הסבר הצורך</label>
+                                        <textarea class="form-control" id="form-need" rows="1" disabled></textarea>
+                                    </div>
+                                </div>
+                            </fieldset>
+                            <fieldset class="merhav-form-part hotspot-part">
+                                <legend class="hotspot-legend fs-6 fw-bold mb-0 merhav-visually-hidden-mobile">2. פרטי הפריט</legend>
+                                <button type="button" class="btn btn-primary fw-bold hotspot-btn d-none d-lg-inline-flex" data-form-part="1"
+                                    aria-expanded="false" aria-controls="form-card-content"
+                                    aria-label="הצגת הסבר על חלק 2: פרטי הפריט">2</button>
+                                <div class="row hotspot-fields">
+                                    <div class="col-12 col-lg-6">
+                                        <label for="form-itemName" class="form-label">שם הפריט</label>
+                                        <input type="text" class="form-control" id="form-itemName" disabled>
+                                    </div>
+                                    <div class="col-6 col-lg-3">
+                                        <label for="form-sku" class="form-label">מק"ט</label>
+                                        <input type="text" class="form-control" id="form-sku" disabled>
+                                    </div>
+                                    <div class="col-6 col-lg-3">
+                                        <label for="form-quantity" class="form-label">כמות</label>
+                                        <input type="number" class="form-control" id="form-quantity" min="1" disabled>
+                                    </div>
+                                </div>
+                            </fieldset>
+                            <fieldset class="merhav-form-part hotspot-part">
+                                <legend class="hotspot-legend fs-6 fw-bold mb-0 merhav-visually-hidden-mobile">3. אישור מנהל סניף</legend>
+                                <button type="button" class="btn btn-primary fw-bold hotspot-btn d-none d-lg-inline-flex" data-form-part="2"
+                                    aria-expanded="false" aria-controls="form-card-content"
+                                    aria-label="הצגת הסבר על חלק 3: אישור מנהל סניף">3</button>
+                                <div class="row hotspot-fields">
+                                    <div class="col-12 col-sm-6">
+                                        <label for="form-approverName" class="form-label">שם המאשר</label>
+                                        <input type="text" class="form-control" id="form-approverName" disabled>
+                                    </div>
+                                    <div class="col-12 col-sm-6">
+                                        <label for="form-approvalDate" class="form-label">תאריך אישור</label>
+                                        <input type="date" class="form-control" id="form-approvalDate" disabled>
+                                    </div>
+                                </div>
+                            </fieldset>
+                        </div>
+                    </div>
+
+                    <!-- Hidden until all 3 parts were opened (updateFormStructureProgress); opens section 4 -->
+                    <button type="button" class="btn btn-primary px-4 merhav-form-continue" id="continue-btn"
+                        aria-describedby="continue-note" hidden>להמשך</button>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== Veteran track: examples of returned requests (instead of sections 2-3) =====
+             Hidden until the veteran track is chosen (applyTrack). The two examples are built by main.js (buildExamples)
+             from the template below and the texts in unitData.examples. Example 2 is shown after example 1 is revealed,
+             and section 4 opens after example 2 is revealed (revealExample). -->
+        <section id="examples" aria-labelledby="examples-heading" hidden>
+            <div class="container px-4">
+                <!-- Intro: heading and an info card (right on desktop), decorative illustration (left, desktop only).
+                     "לצפייה בדוגמאות" goes to example 1 through navigateToSection (main.js, initExamples) -->
+                <div class="row g-4 align-items-center mb-5">
+                    <div class="col-12 col-lg-6">
+                        <!-- tabindex="-1" allows programmatic focus (navigateToSection fallback) -->
+                        <h2 id="examples-heading" tabindex="-1">דוגמאות לבקשות שחזרו להשלמה</h2>
+                        <div class="merhav-card merhav-card-lines merhav-tone-primary">
+                            <p>במסכים הבאים תיחשפו לדוגמאות אמיתיות של בקשות שלא אושרו על ידי הרכש וחזרו להשלמה.</p>
+                            <p>אחרי שתצפו בשתי הבקשות החסרות, תוכלו להמשיך לשלב הבא.</p>
+                            <a class="btn btn-primary rounded-pill" id="examples-start-link" href="#example-1">לצפייה בדוגמאות</a>
+                        </div>
+                    </div>
+                    <!-- Illustration column (left in RTL): decorative, hidden on mobile -->
+                    <div class="col-lg-6 d-none d-lg-block merhav-examples-art">
+                        <div class="merhav-art-wrap">
+                            <img class="merhav-art" src="images/examples-intro.svg" alt="" aria-hidden="true" width="560" height="420">
+                        </div>
+                    </div>
+                </div>
+                <!-- hidden until "לצפייה בדוגמאות" (or the first reveal, e.g. on restore): main.js, showExamplesList -->
+                <ol class="list-unstyled d-flex flex-column gap-5 mb-0" id="examples-list" hidden></ol>
+
+                <!-- One example (Grid with named areas, style.css .merhav-example): the text, the part of the form with the
+                     mistake, and the yellow button after the reveal - in this DOM order, which is also the order on mobile.
+                     From 992px: text (5/12, right) with the yellow button under it, form (7/12, left) across both rows.
+                     The mistake is a Bootstrap Collapse button; the panel shows the correct version.
+                     data-example marks the places main.js fills (createExampleItem); main.js also sets the ids of the li and the h3. -->
+                <template id="example-template">
+                    <li class="merhav-example">
+                        <div class="merhav-example-text">
+                            <!-- tabindex="-1": the target of the previous example's yellow button (navigateToSection) -->
+                            <h3 tabindex="-1" data-example="heading">
+                                <span data-example="title"></span>
+                                <span class="d-block" data-example="topic"></span>
+                            </h3>
+                            <p data-example="intro"></p>
+                            <p class="merhav-highlight merhav-example-surface" data-example="rule"></p>
+                            <!-- Hidden after the reveal (showExampleRevealed); the yellow button appears instead (after the form) -->
+                            <div aria-live="polite">
+                                <!-- The instruction sentence: bold text only, no background and no arrow (final fixes round, 12.12.2026) -->
+                                <p class="merhav-example-guide mb-0" data-example="guide">
+                                    <span data-example="guide-text"></span>
+                                </p>
+                            </div>
+                        </div>
+                        <div class="merhav-example-form">
+                            <div class="merhav-card merhav-form-doc">
+                                <h4 class="merhav-form-doc-header"><svg class="merhav-icon merhav-form-doc-icon"
+                                        aria-hidden="true" focusable="false">
+                                        <use href="#icon-file"></use>
+                                    </svg>טופס בקשת רכש</h4>
+                                <div class="merhav-form-doc-body">
+                                    <fieldset class="merhav-form-part">
+                                        <legend class="fs-6 fw-bold mb-3" data-example="legend"></legend>
+                                        <!-- One clickable area per example: all its fields are inside the button (spans only).
+                                             main.js copies the field row once per item in unitData.examples[].fields.
+                                             The ✗ + "(שגוי)" mark goes next to the value, outside its red frame. -->
+                                        <button type="button" class="btn merhav-reveal-btn merhav-clickable w-100" data-bs-toggle="collapse"
+                                            aria-expanded="false" data-example="button">
+                                            <span class="row g-3 w-100">
+                                                <span class="col-12 col-md" data-example="field">
+                                                    <span class="form-label d-block" data-example="field-label"></span>
+                                                    <span class="d-flex align-items-center gap-2" data-example="field-row">
+                                                        <span class="form-control merhav-reveal-value" data-example="field-value"></span>
+                                                    </span>
+                                                </span>
+                                            </span>
+                                        </button>
+                                        <div class="collapse" data-example="panel">
+                                            <!-- role="status": the correct version is announced when the panel opens -->
+                                            <div class="feedback-alert feedback-alert-correct mt-3" role="status">
+                                                <p class="fw-bold mb-2" data-example="correct-heading"></p>
+                                                <p class="fw-normal mb-0" data-example="correct"></p>
+                                            </div>
+                                        </div>
+                                    </fieldset>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Yellow button after the reveal: after the form in the DOM (and on mobile); under the text from 992px (CSS) -->
+                        <a class="btn rounded-pill merhav-btn-accent merhav-example-next" data-example="next" hidden><span
+                                data-example="next-text"></span><svg class="merhav-icon btn-icon" aria-hidden="true" focusable="false">
+                                <use href="#icon-arrow-down"></use>
+                            </svg></a>
+                    </li>
+                </template>
+            </div>
+        </section>
+
+        <!-- ===== Sections 4 & 5 Practice Stage (shared positioning frame for continuous progress meter) ===== -->
+        <div class="practice-stage position-relative">
+
+            <!-- Single continuous practice progress meter spanning Sections 4 and 5 (Rule 23) - hidden until "להצגת השאלות"
+                 (main.js, showQuestionsArea; also on restore) -->
+            <div class="practice-meter-track" hidden>
+                <div class="container px-4 h-100 d-flex justify-content-end justify-content-lg-start">
+                    <div class="practice-meter-slot" id="practice-meter-home">
+                        <div class="sticky-top below-navbar py-2 d-flex flex-column align-items-center" id="practice-meter">
+                            <div class="progress progress-vertical" role="progressbar"
+                                data-progress-meter="practice-progress" id="practice-progress"
+                                aria-label="התקדמות בתרגול: 0 מתוך 5 שלבים" aria-valuenow="0" aria-valuemin="0"
+                                aria-valuemax="5">
+                                <div class="progress-bar" id="practice-progress-bar"></div>
+                            </div>
+                            <!-- Live counter text below vertical bar; aria-hidden because progressbar announces aria-valuenow and aria-label -->
+                            <small class="fw-semibold text-nowrap mt-1 progress-counter-text"
+                                id="practice-progress-text" aria-hidden="true">0 מתוך 5</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== Section 4: check a request (2 questions) ===== -->
+            <!-- Hidden until "להמשך" in Section 3 (after all 3 parts are opened) -->
+            <section id="check" aria-labelledby="check-heading" hidden>
+                <div class="container px-4">
+                    <div class="practice-stage-content">
+
+                        <!-- Question 2 layout for the new track only; the same cards and meter are moved here with no duplication -->
+                        <div id="check-order-layout" class="merhav-check-order-layout gap-3" hidden>
+                            <div id="check-order-meter-slot" class="practice-meter-slot d-lg-none w-100 h-auto"></div>
+                        </div>
+
+                        <!-- Before the reveal: text and button before the illustration on mobile, to its right on desktop -->
+                        <div class="row g-4 mb-4 align-items-center" id="check-intro-row">
+                            <div class="col-12 col-lg-6" id="check-intro-text">
+                                <!-- tabindex="-1" enables programmatic focus after unlocking without breaking tab order -->
+                                <h2 id="check-heading" tabindex="-1">בדיקת בקשה</h2>
+                                <!-- The intro is hidden together with "להצגת השאלות" (main.js, showQuestionsArea; also on restore). The heading stays -->
+                                <p class="mb-0" id="check-intro">הגיע הזמן לבדיקת הבנה קצרה. בלחיצה על הכפתור למטה יוצגו בפניכם 2 שאלות. בהצלחה!</p>
+                                <button type="button" class="btn btn-primary px-4 mt-3" id="show-questions-btn">להצגת השאלות</button>
+                            </div>
+                            <div class="col-12 col-lg-6" id="check-intro-art">
+                                <div class="merhav-art-wrap merhav-check-intro-art">
+                                    <img class="merhav-art" src="images/hero-form.svg" alt="" width="560" height="500">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Fixed mobile anchor for the meter shared by both tracks, below the intro and the graphic (in the ordering question – check-order-meter-slot) -->
+                        <div id="check-meter-slot" class="practice-meter-slot d-lg-none w-100 h-auto mb-3"></div>
+
+                        <!-- Questions before the form in the reading order; on desktop the questions on the right and the form on the left -->
+                        <div class="row g-4" id="check-standard-layout" hidden>
+
+                    <!-- Column 1: Questions and Feedback.
+                         From 992px the column is sticky below the navigation bar (Bootstrap: sticky-lg-top + below-navbar), and the scrolling reveals
+                         only the rest of the form – only as long as the column fits in the screen height. main.js (updateQuestionsSticky) removes
+                         sticky-lg-top when it is taller, and returns it when it fits again. No inner scrolling.
+                         In one column (mobile) there is no sticking: the whole question and the feedback before the form. -->
+                    <div class="col-12 col-lg-6 sticky-lg-top below-navbar align-self-lg-start"
+                        id="check-questions-column">
+
+                        <!-- The questions are hidden until "להצגת השאלות" (main.js, showQuestionsArea) -->
+                        <div id="check-questions" hidden>
+
+                        <!-- Question 1: Single choice (radio). Question 2 replaces it after "לשאלה הבאה" -->
+                        <div class="merhav-card mb-4" id="card-q1">
+                            <form id="form-q1" data-question-id="q1">
+                                <fieldset>
+                                    <!-- tabindex="-1": gets focus from the code after "להצגת השאלות" -->
+                                    <legend class="h3 mb-3" id="q1-legend" tabindex="-1"><span class="merhav-eyebrow d-block mb-1"
+                                            data-question-number="1"></span>האם הבקשה מוכנה להעברה לרכש?</legend>
+                                    <!-- data-option-id: the answer row, for the ✓ / ✗ marks (displayFeedback) -->
+                                    <div class="form-check merhav-choice mb-2" data-option-id="yes">
+                                        <input class="form-check-input" type="radio" name="q1" id="q1-opt-yes"
+                                            value="yes">
+                                        <label class="form-check-label" for="q1-opt-yes">כן.</label>
+                                    </div>
+                                    <div class="form-check merhav-choice mb-3" data-option-id="no">
+                                        <input class="form-check-input" type="radio" name="q1" id="q1-opt-no"
+                                            value="no">
+                                        <label class="form-check-label" for="q1-opt-no">לא.</label>
+                                    </div>
+                                </fieldset>
+                                <!-- Submit button: a click or Enter on an option submits the form; main.js checks it (no page reload) -->
+                                <button type="submit" class="btn btn-primary px-4 mb-3 check-btn">בדיקה</button>
+                                <!-- Feedback area: aria-live announces updates to screen readers -->
+                                <div class="feedback-area" id="feedback-q1" aria-live="polite"></div>
+                            </form>
+                            <!-- Appears after the check in question 1, for every result (main.js, handleQuestionCheck) -->
+                            <button type="button" class="btn btn-primary px-4 mt-3" id="next-question-btn" hidden>לשאלה הבאה</button>
+                        </div>
+
+                        <!-- Question 2: by track (unitData.trackChoice.tracks[].question2). One card, whose content is built
+                             from data.js (main.js, buildQuestion2): checkboxes for veterans, an ordering list (places 1-5, drag and keyboard) for new -->
+                        <div class="merhav-card" id="card-q2" hidden>
+                            <!-- Veterans only: the question 2 form is different. Linked to the legend (aria-describedby) when it is shown -->
+                            <p class="fw-semibold" id="q2-form-note" hidden></p>
+                            <form id="form-q2" data-question-id="q2">
+                                <fieldset>
+                                    <legend class="h3 mb-1" id="q2-legend" tabindex="-1"><span class="merhav-eyebrow d-block mb-1"
+                                            data-question-number="2"></span><span id="q2-text"></span></legend>
+                                    <p class="small mb-3" id="q2-instruction"></p>
+                                    <!-- The answers / steps are built here from the templates below -->
+                                    <div id="q2-options"></div>
+                                    <!-- Ordering only, for screen reader: the operation instructions (aria-describedby from the cards), and the sentence about "בדיקה"
+                                         that is linked to the cards until the first change in position (syncSequenceCheckButton) -->
+                                    <p id="q2-order-help" class="visually-hidden" hidden></p>
+                                    <p id="q2-order-check-hint" class="visually-hidden" hidden></p>
+                                    <!-- Veterans only: "נבחרו X מתוך 3" (main.js, updateSelectionCounter) -->
+                                    <p class="small mb-3" id="q2-counter" aria-live="polite" aria-atomic="true" hidden></p>
+                                </fieldset>
+                                <!-- Submit button: a click or Enter on an option submits the form; main.js checks it (no page reload) -->
+                                <button type="submit" class="btn btn-primary px-4 mb-3 check-btn">בדיקה</button>
+                                <!-- Feedback area: aria-live announces updates to screen readers -->
+                                <div class="feedback-area" id="feedback-q2" aria-live="polite"></div>
+                            </form>
+                            <p id="q2-order-status" class="visually-hidden" aria-live="polite" aria-atomic="true"></p>
+                        </div>
+
+                        <!-- Template for an answer in a choice question (multi): the same structure as the question 1 answers -->
+                        <template id="choice-option-template">
+                            <div class="form-check merhav-choice mb-2" data-option-id="">
+                                <input class="form-check-input" type="checkbox" name="q2">
+                                <label class="form-check-label"></label>
+                            </div>
+                        </template>
+
+                        <!-- A fixed place in the ordering list: the number stays, and the step card moves between the places -->
+                        <template id="sequence-step-template">
+                            <li class="d-flex align-items-center gap-2">
+                                <span class="merhav-order-num" data-sequence-number aria-hidden="true"></span>
+                                <button type="button" class="btn merhav-step flex-grow-1 opacity-100" aria-describedby="q2-order-help">
+                                    <span class="merhav-order-handle" aria-hidden="true">
+                                        <svg class="merhav-icon merhav-order-handle-icon" viewBox="0 0 24 24" focusable="false">
+                                            <path d="M9 5h1m4 0h1M9 12h1m4 0h1M9 19h1m4 0h1" />
+                                        </svg>
+                                    </span>
+                                    <span data-sequence-text class="fw-bold flex-grow-1"></span>
+                                    <span class="merhav-order-drag-label ms-auto" aria-hidden="true"></span>
+                                </button>
+                            </li>
+                        </template>
+
+                        <!-- Template for a step in the "הסדר הנכון" diagram: the visible number (read once, because the ol numbering is off) and the step name -->
+                        <template id="order-step-template">
+                            <li class="merhav-order-step">
+                                <span class="merhav-order-num"></span>
+                                <span class="fw-bold"></span>
+                            </li>
+                        </template>
+
+                        <!-- Continue to practice button at bottom of questions column.
+                             Hidden until both questions were answered, for every result (main.js, updatePracticeContinueButton; also on restore) -->
+                        <div class="mt-4" id="practice-continue" hidden>
+                            <button type="button" class="btn btn-primary px-4" id="practice-continue-btn">להמשך לתרגול</button>
+                        </div>
+
+                        </div>
+
+                    </div>
+
+                            <!-- Column 2: Noa's partially filled form (disabled, no red highlights or hints).
+                                 One form for both questions: the values from unitData.checkForm in data.js (main.js, fillCheckForm,
+                                 by data-check-field). In veteran question 2 the SKU changes (checkFormValues).
+                                 In new question 2 the form is hidden (hideCheckForm; main.js, setCheckFormVisible), and on mobile the column too. -->
+                            <div class="col-12 col-lg-6" id="check-form-column">
+                        <!-- "Form document" (merhav-form-doc): primary header strip + the three parts -->
+                        <div class="merhav-card merhav-form-doc" id="check-form-doc" hidden>
+                            <h3 class="merhav-form-doc-header"><svg class="merhav-icon merhav-form-doc-icon"
+                                    aria-hidden="true" focusable="false">
+                                    <use href="#icon-file"></use>
+                                </svg>טופס בקשת
+                                רכש – נועה לוי</h3>
+                            <div class="merhav-form-doc-body d-flex flex-column gap-4">
+
+                                <!-- Part 1: Requester Details -->
+                                <fieldset class="merhav-form-part">
+                                    <legend class="fs-6 fw-bold mb-0">1. פרטי המבקש</legend>
+                                    <div class="row g-3">
+                                        <div class="col-md-6">
+                                            <label for="check-fullName" class="form-label">שם מלא</label>
+                                            <input type="text" class="form-control" id="check-fullName"
+                                                data-check-field="fullName" disabled>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label for="check-role" class="form-label">תפקיד</label>
+                                            <input type="text" class="form-control" id="check-role"
+                                                data-check-field="role" disabled>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label for="check-branch" class="form-label">סניף</label>
+                                            <select class="form-select" id="check-branch" data-check-field="branch" disabled>
+                                                <option disabled>בחרו סניף...</option>
+                                                <option value="חיפה">חיפה</option>
+                                                <option value="אשדוד">אשדוד</option>
+                                                <option value="תל אביב">תל אביב</option>
+                                                <option value="ירושלים">ירושלים</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label for="check-requestDate" class="form-label">תאריך הבקשה</label>
+                                            <input type="date" class="form-control" id="check-requestDate"
+                                                data-check-field="requestDate" disabled>
+                                        </div>
+                                        <div class="col-12">
+                                            <label for="check-need" class="form-label">הסבר הצורך</label>
+                                            <textarea class="form-control" id="check-need" rows="2"
+                                                data-check-field="need" disabled></textarea>
+                                        </div>
+                                    </div>
+                                </fieldset>
+
+                                <!-- Part 2: Item Details -->
+                                <fieldset class="merhav-form-part">
+                                    <legend class="fs-6 fw-bold mb-0">2. פרטי הפריט</legend>
+                                    <div class="row g-3">
+                                        <div class="col-md-6">
+                                            <label for="check-itemName" class="form-label">שם הפריט</label>
+                                            <input type="text" class="form-control" id="check-itemName"
+                                                data-check-field="itemName" disabled>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <label for="check-sku" class="form-label">מק"ט</label>
+                                            <input type="text" class="form-control" id="check-sku" data-check-field="sku" disabled>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <label for="check-quantity" class="form-label">כמות</label>
+                                            <input type="number" class="form-control" id="check-quantity" min="1"
+                                                data-check-field="quantity" disabled>
+                                        </div>
+                                    </div>
+                                </fieldset>
+
+                                <!-- Part 3: Branch Manager Approval -->
+                                <fieldset class="merhav-form-part">
+                                    <legend class="fs-6 fw-bold mb-0">3. אישור מנהל סניף</legend>
+                                    <div class="row g-3">
+                                        <div class="col-md-6">
+                                            <label for="check-approverName" class="form-label">שם המאשר</label>
+                                            <input type="text" class="form-control" id="check-approverName"
+                                                data-check-field="approverName" disabled>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label for="check-approvalDate" class="form-label">תאריך אישור</label>
+                                            <input type="date" class="form-control" id="check-approvalDate"
+                                                data-check-field="approvalDate" disabled>
+                                        </div>
+                                    </div>
+                                </fieldset>
+
+                            </div>
+                        </div>
+
+                        <!-- The "הסדר הנכון" diagram (new question 2, correctOrder in data.js): shown after a partial or wrong check
+                             (main.js, renderCorrectOrder). One component: from 992px here, in the left column; below 992px it moves
+                             to the questions column, before "להמשך לתרגול" (placeCorrectOrder). No aria-live – the feedback already announces the order.
+                             The arrows between the steps are drawn in CSS (pseudo-elements), so they are not read. -->
+                        <div class="merhav-card mt-4 mt-lg-0" id="correct-order" hidden>
+                            <h3 id="correct-order-title"></h3>
+                            <!-- role="list": keeps the list semantics also with list-unstyled (Safari / VoiceOver) -->
+                            <ol class="list-unstyled merhav-order mb-0" id="correct-order-list" role="list"
+                                aria-labelledby="correct-order-title"></ol>
+                        </div>
+                    </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== Section 5: practice ===== -->
+        <!-- Hidden until "להמשך לתרגול" in Section 4 (after both questions are checked) -->
+        <section id="practice" class="practice merhav-band" aria-labelledby="practice-heading" hidden>
+            <div class="container px-4">
+                <div class="practice-stage-content pe-0">
+
+                        <!-- 5a: intro -->
+                        <div class="row g-4 mb-5 align-items-center">
+                            <!-- Text + start button column -->
+                            <div class="col-lg-6">
+                                <!-- tabindex="-1" enables programmatic focus after unlocking without breaking tab order -->
+                                <h2 id="practice-heading" tabindex="-1">עכשיו תורכם</h2>
+                                <p>בדקתם בקשה קיימת וזיהיתם אילו פרטים צריך להשלים. עכשיו תורכם להגיש בקשה מההתחלה ועד הסוף:
+                                    למלא, לשלוח לאישור מנהל הסניף ולהעביר לרכש.</p>
+                                <p>בסיום נבדוק אם הבקשה שמילאתם מוכנה להעברה לרכש.</p>
+                                <!-- Reveals 5b (scenario + form); main.js hides the button and moves focus to the 5b heading -->
+                                <button type="button" class="btn btn-primary px-4" id="practice-start-btn"
+                                    aria-controls="practice-task">התחלה</button>
+                            </div>
+                            <!-- Illustration column (below the text on mobile). Decorative: the text says it all -->
+                            <div class="col-lg-6">
+                                <div class="merhav-art-wrap">
+                                    <img class="merhav-art" src="images/practice-start.svg" alt="" width="560" height="420">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Fixed mobile anchor for the same meter: after the intro and the graphic, before the hidden task -->
+                        <div id="practice-meter-mobile-slot" class="practice-meter-slot d-lg-none w-100 h-auto mb-3"></div>
+
+                        <!-- 5b: fill in the form. Hidden until "התחלה" -->
+                        <div id="practice-task" hidden>
+                            <div class="row g-4 mb-4">
+                                <div class="col-12">
+                                    <!-- tabindex="-1": focus moves here after "התחלה" -->
+                                    <h3 id="practice-task-heading" tabindex="-1">מילוי טופס בקשת רכש</h3>
+                                    <p class="mb-0">לפניכם תרחיש להזמנת ציוד, קראו אותו ומלאו את הטופס שלפניכם לפי הפרטים
+                                        שמופיעים בו.<br>
+                                        שימו לב: הבקשה מוגשת בשמכם. יש למלא את שמכם המלא בשדה "שם מלא".</p>
+                                </div>
+                            </div>
+                            <!-- Task layout: scenario on right (col-lg-4), form in center (col-lg-8) -->
+                            <div class="row g-4">
+                                <!-- Side column: scenario (sticky on desktop, on the right in RTL) -->
+                                <div class="col-12 col-lg-4">
+                                    <div class="sticky-lg-top below-navbar">
+                                        <!-- Practice card: tone + icon tile, no corner lines (Rule 23) -->
+                                        <div class="merhav-card merhav-tone-primary">
+                                            <span class="merhav-icon-tile mb-3"><svg class="merhav-icon" aria-hidden="true"
+                                                    focusable="false">
+                                                    <use href="#icon-box"></use>
+                                                </svg></span>
+                                            <h4 class="h3">התרחיש:</h4>
+                                            <p>אתם מזכירי הסניף באשדוד. חדר הציוד הפך צפוף מדי, ואין מקום מסודר לאחסן בו את ציוד
+                                                המשרד.</p>
+                                            <p class="merhav-highlight merhav-highlight-sm mb-0">יש להזמין 2 יחידות של ארון מתכת
+                                                דגם R11, מק"ט 55210.</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Main column: parts A+B, send, manager email, part C, transfer, feedback -->
+                                <div class="col-12 col-lg-8">
+                                    <form id="practice-form" novalidate>
+                                <!-- "Form document" (merhav-form-doc): primary header strip + the parts -->
+                                <div class="merhav-card merhav-form-doc">
+                                    <h4 class="merhav-form-doc-header"><svg class="merhav-icon merhav-form-doc-icon"
+                                            aria-hidden="true" focusable="false">
+                                            <use href="#icon-file"></use>
+                                        </svg>טופס
+                                        בקשת רכש</h4>
+                                    <div class="merhav-form-doc-body d-flex flex-column gap-4">
+
+                                        <!-- Part A: requester details. Each field: label, field, message
+                                             (invalid-feedback, shown by Bootstrap next to .is-invalid).
+                                             Parts A-B are locked after the manager approves; wrong fields reopen on a purchasing return -->
+                                        <fieldset class="merhav-form-part" id="practice-partA">
+                                            <legend class="fs-6 fw-bold mb-0">1. פרטי המבקש</legend>
+                                            <div class="row g-3">
+                                                <div class="col-md-6">
+                                                    <label for="practice-fullName" class="form-label">שם מלא</label>
+                                                    <input type="text" class="form-control" id="practice-fullName" maxlength="255"
+                                                        autocomplete="name" required>
+                                                    <div class="invalid-feedback" id="practice-fullName-feedback"></div>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <label for="practice-role" class="form-label">תפקיד</label>
+                                                    <input type="text" class="form-control" id="practice-role" maxlength="255" required>
+                                                    <div class="invalid-feedback" id="practice-role-feedback"></div>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <label for="practice-branch" class="form-label">סניף</label>
+                                                    <select class="form-select" id="practice-branch" required>
+                                                        <option value="" selected disabled>בחרו סניף...</option>
+                                                        <option value="חיפה">חיפה</option>
+                                                        <option value="אשדוד">אשדוד</option>
+                                                        <option value="תל אביב">תל אביב</option>
+                                                        <option value="ירושלים">ירושלים</option>
+                                                    </select>
+                                                    <div class="invalid-feedback" id="practice-branch-feedback"></div>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <!-- Filled with today's date by main.js; readonly (not disabled), so it stays readable in the Tab order -->
+                                                    <label for="practice-requestDate" class="form-label">תאריך
+                                                        הבקשה</label>
+                                                    <input type="date" class="form-control" id="practice-requestDate"
+                                                        readonly>
+                                                </div>
+                                                <div class="col-12">
+                                                    <!-- Character counter (main.js, initCharCounter): visible "X/255" is aria-hidden;
+                                                         screen readers get the fixed limit text through aria-describedby -->
+                                                    <div class="d-flex justify-content-between align-items-baseline gap-2">
+                                                        <label for="practice-need" class="form-label">הסבר הצורך</label>
+                                                        <span class="char-counter small" id="practice-need-counter" aria-hidden="true"></span>
+                                                    </div>
+                                                    <textarea class="form-control" id="practice-need" maxlength="255" rows="2"
+                                                        aria-describedby="practice-need-limit" required></textarea>
+                                                    <span class="visually-hidden" id="practice-need-limit"></span>
+                                                    <div class="invalid-feedback" id="practice-need-feedback"></div>
+                                                </div>
+                                            </div>
+                                        </fieldset>
+
+                                        <!-- Part B: item details -->
+                                        <fieldset class="merhav-form-part" id="practice-partB">
+                                            <legend class="fs-6 fw-bold mb-0">2. פרטי הפריט</legend>
+                                            <div class="row g-3">
+                                                <div class="col-md-6">
+                                                    <label for="practice-itemName" class="form-label">שם הפריט</label>
+                                                    <input type="text" class="form-control" id="practice-itemName" maxlength="255"
+                                                        required>
+                                                    <div class="invalid-feedback" id="practice-itemName-feedback"></div>
+                                                </div>
+                                                <div class="col-md-3">
+                                                    <!-- Text + numeric keyboard, so a letter can be typed and caught by the format check -->
+                                                    <label for="practice-sku" class="form-label">מק"ט</label>
+                                                    <input type="text" class="form-control" id="practice-sku" maxlength="255"
+                                                        inputmode="numeric" required>
+                                                    <div class="invalid-feedback" id="practice-sku-feedback"></div>
+                                                </div>
+                                                <div class="col-md-3">
+                                                    <label for="practice-quantity" class="form-label">כמות</label>
+                                                    <input type="number" class="form-control" id="practice-quantity"
+                                                        min="1" step="1" required>
+                                                    <div class="invalid-feedback" id="practice-quantity-feedback"></div>
+                                                </div>
+                                            </div>
+                                        </fieldset>
+
+                                        <!-- Send for approval (stage 1: checks parts A-B for completion only): locked while the manager "reads" the request,
+                                             and after a returned request until a field in parts A-B changes.
+                                             The status area announces the loading text (aria-live) -->
+                                        <div class="d-flex flex-wrap align-items-center gap-3">
+                                            <button type="button" class="btn btn-primary px-4"
+                                                id="practice-send-btn">שליחה לאישור מנהל סניף</button>
+                                            <div id="practice-send-status" class="d-flex align-items-center gap-2"
+                                                aria-live="polite"></div>
+                                        </div>
+
+                                        <!-- Manager email card: filled by main.js (showManagerEmail); stays visible
+                                             above part C, so the name and date can be copied from it -->
+                                        <article class="merhav-card practice-email" id="practice-email" tabindex="-1"
+                                            aria-labelledby="practice-email-subject" hidden></article>
+
+                                        <!-- Part C: approval. Locked (fieldset disabled) until the approval email.
+                                             The note above it says why it is locked, and later what to do (Rule 10) -->
+                                        <div>
+                                            <p id="practice-partC-note" class="small mb-2"></p>
+                                            <fieldset class="merhav-form-part" id="practice-partC"
+                                                aria-describedby="practice-partC-note" disabled>
+                                                <legend class="fs-6 fw-bold mb-0">3. אישור מנהל סניף</legend>
+                                                <div class="row g-3">
+                                                    <div class="col-md-6">
+                                                        <label for="practice-approverName" class="form-label">שם
+                                                            המאשר</label>
+                                                        <input type="text" class="form-control"
+                                                            id="practice-approverName" maxlength="255" required>
+                                                        <div class="invalid-feedback"
+                                                            id="practice-approverName-feedback"></div>
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <label for="practice-approvalDate" class="form-label">תאריך
+                                                            אישור</label>
+                                                        <input type="date" class="form-control"
+                                                            id="practice-approvalDate" required>
+                                                        <div class="invalid-feedback"
+                                                            id="practice-approvalDate-feedback"></div>
+                                                    </div>
+                                                </div>
+                                            </fieldset>
+                                        </div>
+
+                                    </div>
+                                </div>
+
+                                <!-- Transfer to purchasing (stage 2: checks parts A-C, including match): the form's only submit button (Enter in a field
+                                     submits too). Locked until the approval email, from the click until the check ends, and after a
+                                     returned request until an open field changes; while it is disabled, Enter does not submit -->
+                                <!-- Feedback area below: purchasing's answer (approved / returned), no email -->
+                                <div class="mt-4">
+                                    <button type="submit" class="btn btn-primary px-4 mb-3" id="practice-transfer-btn"
+                                        aria-describedby="practice-partC-note" disabled>העברה לרכש</button>
+                                    <!-- Feedback area: aria-live announces updates to screen readers -->
+                                    <div class="feedback-area" id="feedback-practice" aria-live="polite"></div>
+                                </div>
+                            </form>
+                        </div>
+
+                    </div>
+                </div>
+
+                </div>
+            </div>
+        </section>
+        </div> <!-- /.practice-stage -->
+
+        <!-- ===== Section 6: finish ===== -->
+        <!-- Hidden until "סיימתי!" after purchasing approves the practice request in Section 5 (main.js, showFinishButton);
+             position-relative: the frame of the confetti (launchConfetti) -->
+        <section id="finish" class="finish position-relative" aria-labelledby="finish-heading" hidden>
+            <div class="container px-4">
+                <div class="row g-4 align-items-center">
+                    <!-- Text column -->
+                    <div class="col-lg-6">
+                        <!-- tabindex="-1" enables programmatic focus after unlocking without breaking tab order.
+                             One underlined word (Rule 16, end screen = like the hero) -->
+                        <h2 id="finish-heading" tabindex="-1"><span class="merhav-underline">סיימתם</span> את התרגול!
+                        </h2>
+                        <p>בפעם הבאה שתצטרכו להזמין ציוד לסניף, זכרו: כשכל הפרטים בטופס מלאים, ולאחר שמנהל הסניף אישר את
+                            הבקשה, אתם יכולים להעביר אותה לרכז הרכש, והוא יכול להתחיל לטפל בה מיד.</p>
+                        <!-- Highlighted surface (Rule 28) -->
+                        <p class="merhav-highlight mb-0"><strong>זכרו, בקשה מלאה היא בקשה שמגיעה מהר יותר.</strong></p>
+                    </div>
+                    <!-- Image column (below the text on mobile). Decorative: the text says it all -->
+                    <div class="col-lg-6">
+                        <div class="merhav-art-wrap">
+                            <img class="merhav-art" src="images/finish-stamp.svg" alt="" width="120" height="120">
+                            <!-- Decorative dots (Rule 14): 3 on desktop, 2 on mobile -->
+                            <span class="merhav-dot finish-dot-1" aria-hidden="true"></span>
+                            <span class="merhav-dot finish-dot-2" aria-hidden="true"></span>
+                            <span class="merhav-dot finish-dot-3 d-none d-lg-block" aria-hidden="true"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ===== Section 7: footer ===== -->
+    <footer id="site-footer" class="merhav-footer">
+        <div class="container px-4">
+            <div class="row align-items-start g-4 mb-4">
+
+                <!-- Logo on right (start) on all screen sizes (col-lg-3 on desktop) -->
+                <div class="col-12 col-lg-3 text-start">
+                    <a class="merhav-footer-logo" href="#top" aria-label="מרחב – לתחילת היחידה">
+                        <img class="merhav-logo-icon" src="images/logo-mark.svg" alt="">
+                        <span>מרחב</span>
+                    </a>
+                </div>
+
+                <!-- Left side on desktop (col-lg-9): site map navigation and continuous text -->
+                <div class="col-12 col-lg-9">
+                    <nav aria-label="מפת אתר" class="mb-3 mb-lg-4">
+                        <h2 class="visually-hidden">מפת אתר</h2>
+                        <ul class="merhav-footer-nav">
+                            <li><a class="nav-link-locked" href="#why" aria-disabled="true">למה לי?</a></li>
+                            <li><a class="nav-link-locked" href="#overview" aria-disabled="true">בקשה מלאה</a></li>
+                            <li><a class="nav-link-locked" href="#form" aria-disabled="true">מבנה הטופס</a></li>
+                            <li><a class="nav-link-locked" href="#examples" aria-disabled="true">דוגמאות</a></li>
+                            <li><a class="nav-link-locked" href="#check" aria-disabled="true">בדיקת בקשה</a></li>
+                            <li><a class="nav-link-locked" href="#practice" aria-disabled="true">עכשיו תורכם</a></li>
+                        </ul>
+                    </nav>
+
+                    <div class="merhav-footer-text">
+                        <h2 class="visually-hidden">אודות</h2>
+                        <p class="mb-2">
+                            יחידת למידה קצרה לעובדים ברשת המשרדים "מרחב": איך מגישים בקשת רכש מלאה כבר בפעם הראשונה.
+                            היחידה פותחה במסגרת הקורס "תכנות 3", מטלת אמצע. "מרחב" היא לקוח מדומה.
+                            יוצרות: תמר יחיאלי ושחר פריד.
+                        </p>
+
+                        <h2 class="visually-hidden">קרדיטים</h2>
+                        <p class="mb-0">
+                            קרדיטים: <bdi>Bootstrap 5.3</bdi> (רישיון MIT);
+                            <bdi>pipwerks SCORM API Wrapper</bdi> (Philip Hutchison, רישיון MIT);
+                            <bdi>Google Fonts, Rubik</bdi> ו-<bdi>Assistant</bdi> (רישיון <bdi class="text-nowrap">SIL Open Font License</bdi>);
+                            העיצוב מבוסס על <a href="https://www.figma.com/community/file/1347574909378778608/online-learning-website-ui-kit" target="_blank" rel="noopener"><bdi>Online Learning Website UI Kit</bdi><span class="visually-hidden">(נפתח בלשונית חדשה)</span></a>
+                            מאת <bdi>Haliza Asyifa</bdi> <bdi>(Figma Community)</bdi>,
+                            ברישיון <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener"><bdi class="text-nowrap">CC BY 4.0</bdi><span class="visually-hidden">(נפתח בלשונית חדשה)</span></a>, ועובד על ידינו.
+                            הגרפיקות נוצרו בעזרת בינה מלאכותית <bdi class="text-nowrap">(Claude AI)</bdi>.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Full-width bottom divider line -->
+            <hr class="merhav-footer-divider" aria-hidden="true">
+        </div>
+    </footer>
+
+    <!-- Scripts: Bootstrap, then data, then behavior -->
+    <script src="js/bootstrap.bundle.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/SCORM_API_wrapper.js"></script>
+    <script src="js/main.js"></script>
+</body>
+
+</html>
